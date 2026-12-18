@@ -1,50 +1,15 @@
 ---
 layout: default
 ---
-<style>
-  .lateral {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    width: 20vw;
-    padding: 5rem 1rem 1rem;
-    overflow-y: auto;
-    box-sizing: border-box;
-    font-size: 0.8rem;
-  }
-  .lateral.izq { left: 0; }
-  .lateral.der { right: 0; }
-  .lateral pre { white-space: pre-wrap; font-size: 0.72rem; }
+{% comment %}
+  Laterales configurables por página mediante front matter:
+    lateral_izq: planificacion.html   (por defecto)
+    lateral_der: patrones.html        (por defecto)
+  El valor es el nombre de un archivo de _includes/.
+{% endcomment %}
+{% assign izq = page.lateral_izq | default: 'planificacion.html' %}
+{% assign der = page.lateral_der | default: 'patrones.html' %}
 
-    body a.btn {
-    display: block;
-    width: 22rem;
-    margin: 0 auto 0.4rem;
-    text-align: center;
-    padding: 0.7rem 1.4rem;
-    background: #b9573f;
-    color: #fff;
-    font-size: 1.1rem;
-    text-decoration: none;
-    border: 3px solid #2b2b2b;
-    border-radius: 10px;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-    transition: background 0.15s, transform 0.15s;
-  }
-  body a.btn:hover {
-    background: #c9654b;
-    color: #fff;
-    transform: translateY(-1px);
-  }
-  body a.btn:active {
-    transform: translateY(1px);
-  }
-
-  @media (max-width: 1350px) {
-    .lateral { position: static; width: auto; padding: 0; }
-  }
-</style>
-
-<aside class="lateral izq">{% include planificacion.html %}</aside>
-<aside class="lateral der">{% include patrones.html %}</aside>
+<aside class="lateral izq">{% include {{ izq }} %}</aside>
+<aside class="lateral der">{% include {{ der }} %}</aside>
 {{ content }}

@@ -3,6 +3,10 @@
 
 @import "{{ site.theme }}";
 
+/* ==========================================================
+   Estructura de tres columnas
+   ========================================================== */
+
 .shell {
   width: auto;
   max-width: none;
@@ -13,8 +17,8 @@
   position: fixed;
   top: 0;
   bottom: 0;
-  width: 21vw;
-  padding: 1rem;
+  width: 20vw;
+  padding: 5rem 1rem 1rem;
   overflow-y: auto;
   box-sizing: border-box;
   font-size: 0.8rem;
@@ -23,14 +27,23 @@
 .lateral.der { right: 0; }
 .lateral pre { white-space: pre-wrap; font-size: 0.72rem; }
 
-@media (max-width: 1100px) {
+/* Un único breakpoint para toda la estructura */
+@media (max-width: 1350px) {
   .shell { width: 95%; margin: 0 auto; }
-  .lateral { position: static; width: auto; }
+  .lateral { position: static; width: auto; padding: 0; }
 }
 
-a.btn {
-  display: inline-block;
-  margin: 0.3rem 0.4rem 0.3rem 0;
+/* ==========================================================
+   Botones
+   ========================================================== */
+
+body a.btn {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 25.2rem;
+  margin: 0 auto 0.4rem;
+  text-align: center;
   padding: 0.7rem 1.4rem;
   background: #b9573f;
   color: #fff;
@@ -42,36 +55,102 @@ a.btn {
   transition: background 0.15s, transform 0.15s;
 }
 
-a.btn:hover {
+body a.btn:hover {
   background: #c9654b;
   color: #fff;
   transform: translateY(-1px);
 }
 
-a.btn:active {
+body a.btn:active {
   transform: translateY(1px);
 }
 
-a.btn {
-  display: inline-block;
-  margin: 0.3rem 0.4rem 0.3rem 0;
-  padding: 0.7rem 1.4rem;
+/* ==========================================================
+   Línea de tiempo de reuniones
+   ========================================================== */
+
+.timeline {
+  display: flex;
+  position: relative;
+  margin: 2rem 0;
+  min-height: 15rem;
+}
+.evento {
+  flex: 1;
+  position: relative;
+  text-align: center;
+  outline: none;
+}
+/* tramo de línea de cada evento */
+.evento::before {
+  content: "";
+  position: absolute;
+  top: calc(2rem + 7.5px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #2b2b2b;
+}
+.evento:first-child::before { left: 50%; }
+.evento:last-child::before { right: 50%; }
+
+.fecha {
+  display: block;
+  height: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.punto {
+  display: block;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: 0.5rem auto 0;
+  border: 3px solid #2b2b2b;
+  border-radius: 50%;
   background: #b9573f;
-  color: #fff;
-  font-size: 1.1rem;
-  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.evento:hover .punto,
+.evento:focus .punto {
+  transform: scale(1.4);
+  background: #c9654b;
+}
+
+.acta {
+  display: none;
+  position: absolute;
+  top: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  padding: 0.8rem 1rem;
+  background: #fff7ec;
   border: 3px solid #2b2b2b;
   border-radius: 10px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-  transition: background 0.15s, transform 0.15s;
+  text-align: left;
+  font-size: 0.85rem;
+  z-index: 10;
 }
+.evento:hover .acta,
+.evento:focus .acta { display: block; }
+.evento:first-child .acta { left: 0; transform: none; }
+.evento:last-child .acta { left: auto; right: 0; transform: none; }
 
-a.btn:hover {
-  background: #c9654b;
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-a.btn:active {
-  transform: translateY(1px);
+/* Móvil: línea de tiempo vertical con todas las actas visibles
+   (en pantallas táctiles no hay hover y las actas se saldrían de la pantalla) */
+@media (max-width: 700px) {
+  .timeline { flex-direction: column; min-height: 0; margin: 1.5rem 0; }
+  .evento { text-align: left; padding: 0 0 1.5rem 2rem; }
+  .evento::before { top: 0; bottom: 0; left: 7.5px; right: auto; width: 3px; height: auto; }
+  .evento:first-child::before { top: 12px; left: 7.5px; }
+  .evento:last-child::before { bottom: auto; right: auto; height: 12px; }
+  .fecha { height: auto; }
+  .punto { position: absolute; left: 0; top: 3px; margin: 0; }
+  .acta { display: block; position: static; transform: none; width: auto; margin-top: 0.4rem; }
+  .evento:first-child .acta,
+  .evento:last-child .acta { left: auto; right: auto; }
 }
