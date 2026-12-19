@@ -3,44 +3,857 @@ layout: tres-columnas
 title: Actas de reuniones
 ---
 
-<h1>Actas de reuniones</h1>
-<p>Pasa el ratón por encima de cada punto para ver el acta (en móvil se muestran todas).</p>
+<div class="actas-header">
+  <h1>Actas de reuniones</h1>
+  <p class="subtitulo">
+    Pasa el ratón por encima de cada punto (o pulsa en él) para consultar el acta completa.
+  </p>
+</div>
 
 <div class="timeline">
 
+  <!-- REUNIÓN 1 -->
   <div class="evento" tabindex="0">
-    <span class="fecha">dd/mm</span>
-    <span class="punto"></span>
-    <div class="acta">
-      <strong>Reunión 1 - dd/mm/aaaa</strong><br>
-      <strong>Asistentes:</strong> Miembro 1, Miembro 2<br>
-      <strong>Temas:</strong> ...<br>
-      <strong>Acuerdos:</strong> ...
+    <div class="fecha-col">
+      <span class="fecha">16/11/2026</span>
+      <span class="hora">09:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 1</h3>
+        <span class="lugar"> Pasillo Escuela de Ingeniería Informática</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Creación del equipo</li>
+            <li>Gestor de proyecto</li>
+            <li>Gestor de Git</li>
+            <li>Lenguaje de programación</li>
+            <li>Canales de comunicación</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Gestor del proyecto:</strong> Julio.</li>
+            <li><strong>Gestor de Git:</strong> Juan.</li>
+            <li>Se programa en <strong>Java</strong> (por continuidad con las clases de diseño), usando la versión más reciente (<strong>Java 25</strong>).</li>
+            <li><strong>Comunicación:</strong> WhatsApp para avisos rápidos y Discord para las reuniones no presenciales. Víctor crea el servidor.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- REUNIÓN 2 -->
   <div class="evento" tabindex="0">
-    <span class="fecha">dd/mm</span>
-    <span class="punto"></span>
-    <div class="acta">
-      <strong>Reunión 2 - dd/mm/aaaa</strong><br>
-      <strong>Asistentes:</strong> Miembro 1, Miembro 2<br>
-      <strong>Temas:</strong> ...<br>
-      <strong>Acuerdos:</strong> ...
+    <div class="fecha-col">
+      <span class="fecha">17/11/2026</span>
+      <span class="hora">09:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 2</h3>
+        <span class="lugar"> Aula laboratorio Martes PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Herramienta de modelado</li>
+            <li>Herramienta de creación de mockups</li>
+            <li>Herramienta de control de versiones</li>
+            <li>Roles de los miembros en el repositorio</li>
+            <li>Lectura conjunta del enunciado de la práctica</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Modelado:</strong> Astah Professional (licencia de la Escuela).</li>
+            <li><strong>Mockups:</strong> Figma (propuesto por el profesor en laboratorio).</li>
+            <li><strong>Control de versiones:</strong> GitLab de la Escuela. Juan, como gestor de Git, crea el repo en Gitlab con la esrcutura de la entrega (doc/, models/, app/)</li>
+            <li><strong>Roles:</strong> Juan (<em>Owner</em>), Julio (<em>Maintainer</em>), Víctor (<em>Developer</em>), Gabriela (<em>Developer</em>).</li>
+            <li><strong>Lectura conjunta: </strong>Julio anota las dudas, algunas se las preguntaqmos directamente al profesor y otras decidimos debatirlas.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- REUNIÓN 3 -->
   <div class="evento" tabindex="0">
-    <span class="fecha">dd/mm</span>
-    <span class="punto"></span>
-    <div class="acta">
-      <strong>Reunión 3 - dd/mm/aaaa</strong><br>
-      <strong>Asistentes:</strong> Miembro 1, Miembro 2<br>
-      <strong>Temas:</strong> ...<br>
-      <strong>Acuerdos:</strong> ...
+    <div class="fecha-col">
+      <span class="fecha">19/11/2026</span>
+      <span class="hora">12:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 3</h3>
+        <span class="lugar"> Aula laboratorio Jueves PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Disponibilidad horaria</li>
+            <li>Plantilla de actas</li>
+            <li>Enfoque del proyecto</li>
+            <li>Organización del trabajo</li>
+            <li>Página web del proyecto</li>
+            <li>Herramienta de reparto de tareas en función de la disponibilidad de cada miembro</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Disponibilidad:</strong> Cada miembro rellena el excel TablaEquipo con el qu eJulio podra saber la disponibilidad de los miembros y asi gestionar mejor</li>
+            <li><strong>Actas: </strong>Julio como gestor debera rellenar cada acta de reunión</li>
+            <li><strong>Enfoque:</strong> Desarrollo incremental.</li>
+            <li><strong>Metodología:</strong> Scrum. Por lo tanto Julio actuara como gestor y Scrum Master. Juan, Victor y Gabriela forman el equipo de desarollo. También se acuerda que en la medida de lo posible se seguirán las ceremonias propias de stos metodos: los sprints se cierran con review session y retrospectivas del trabajo realizado</li>
+            <li><strong>Planificación inicial: </strong>Julio elabora el PBS de alto nivel, PBS detallado, PFS y el WBS. Crea unas pocas cajas de la red de actividades (como es incremental con aspoectos agiles no es necesario hacerla entera desde el principio)</li>
+            <li><strong>Web del proyecto:</strong> GitHub Pages. Julio crea el sitio y lo mantiene actualizado</li>
+            <li><strong>Reparto tareas:</strong> <code>scrum.vote</code> (propuesto por el profesor).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 4 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">20/11/2026</span>
+      <span class="hora">10:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 4</h3>
+        <span class="lugar"> Cafeteria de la Escuela de Ingenieria Informatica</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Framework para la creación de la aplicación</li>
+            <li>IDE</li>
+            <li>Base de datos</li>
+            <li>Vistas</li>
+            <li>Construcción</li>
+            <li>Contenedores</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Framework:</strong> Spring Boot 4.2 (Spring MVC).</li>
+            <li><strong>IDE:</strong> Intellij IDEA.</li>
+            <li><strong>Base de datos:</strong> PostgreSQL.</li>
+            <li><strong>Vistas:</strong> Thymeleaf</li>
+            <li><strong>Construcción:</strong> Gradle</li>
+            <li><strong>Contenedores:</strong> Docker Compose</li>
+            <li><strong>Esqueleto del proyecto:</strong> Juan lo genera con Spring Initializr (Gradle, Java 25) y lo sube a <code>develop</code>.</li>
+            <li><strong>Base de datos local:</strong> Víctor prepara un <code>docker-compose.yml</code> con PostgreSQL para que todos trabajen con la misma configuración.</li>
+            <li><strong>Plantilla de vistas:</strong> Gabriela crea el layout base de Thymeleaf, con fragmentos de cabecera, menú por rol y pie.</li>
+            <li><strong>Justificación:</strong> Julio redacta en el informe la justificación del entorno tecnológico, con una alternativa descartada por cada decisión.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 5 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">23/11/2026</span>
+      <span class="hora">11:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 5</h3>
+        <span class="lugar"> Sala Hedy Lamar Escuela de Ingenieria Informatica</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Normas repositorio Git</li>
+            <li>¿Pagecontroller o FrontController?</li>
+            <li>Organización de la arquitectura</li>
+            <li>Reparto de tareas cliente-servidor</li>
+            <li>¿Diagrama de clases con estereotipos de tabla o diagrama entidad relación?</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Normas repositorio:</strong> Normas establecidas de manera informal oral entre los cuatro miembros y a posteriori Juan se encarga de crear unas reglas en PDF que estarán subidas al repositorio</li>
+            <li><strong>Patron web</strong>PageController debido a que la complejidad de la aplicación no se considera suficiente como para hacer uso del patrón FrontController</li>
+            <li><strong>Organizar arquitectura</strong>Arquitectura en tres capas: Presentación, Aplicación y Persistencia</li>
+            <li><strong>Cliente-servidor</strong>Se ha decidido usar un cliente ligero server size rendering que solo presenta y la mayoria de funciones las lleva a cabo el servidor. Arquitectura no distribuida basada en servidor (cliente delgado)</li>
+            <li><strong>Diagrama modelo de datos</strong>Diagrama entidad-relacion</li>
+            <li><strong>Estrategia de ramas:</strong> <code>main</code> solo para entregas, <code>develop</code> como rama de integración y una rama <code>feature/…</code> por issue. No hay push directo a <code>main</code> ni a <code>develop</code>, todo va por merge request revisada por otro miembro. Juan lo recoge en el PDF de reglas.</li> 
+            <li><strong>Commits:</strong> Mensajes en imperativo y con referencia al issue (por ejemplo, "Refs #12").</li>
+            <li><strong>Mockups del sprint 1:</strong> Gabriela diseña en Figma el login y los menús por rol.</li>
+            <li><strong>Arquitectura lógica:</strong> Las dependencias solo van hacia abajo (Presentación → Aplicación → Persistencia). Juan dibuja el diagrama de paquetes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 6 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">24/11/2026</span>
+      <span class="hora">9:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 6</h3>
+        <span class="lugar"> Aula laboratorio Martes PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Poco tiempo para conseguir todas las metas de sprint 1</li>
+            <li>Feedback profesor</li>
+            <li>¿Donde desplegaremos la aplicación?</li>
+            <li>Estilo arquitectónico y patrones de la capa de persistencia</li>
+            <li>Alcance del diagrama de descomposición del primer incremento</li>
+            <li>Estilo de componentes y conectores</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Poco tiempo</strong>Retrasar al jueves el fin del primer, iran de jueves a jueves</li>
+            <li><strong>Consultar profesor</strong>Se le pregunta al profesor si le parecen adecuadas las decisiones arquitectonicas que hicimos el dia previo. Nos dice, en general, que todo lo ve bien.</li>
+            <li><strong>Soporte del despliegue</strong>Le hemos preguntado al profesor si seria posible que los tecnicos nos dejaran recursos para desplegar la aplicación. Él nos pidió que lo que necesitaramos se lo mandaramos por correo. En el correo se solicito: Acceso por SSH con permisos de administrador (sudo), para instalar nosotros Docker y lo que haga falta. (o en su defecto, la dependencia Docker Engine instalada con el plugin de Docker Compose y un usuario en el grupo docker) -> Salida a internet, para descargar imagenes de Docker y paquetes de Java. El puerto 8080 accesible, al menos desde la red de la universidad o la VPN, para poder acceder a la aplicación web. Con 2-3 GB de RAM y unos 20GB de disco en principio nos bastaría</li>
+            <li><strong>Estilo arquitectonico</strong>Heterogeneidad simultanea MVC pasivo</li>
+            <li><strong>Patrones de persistencia</strong>Patrón repositorio, data transfer object, data access object, data mapper</li>
+            <li><strong>Descomposición</strong>En la descomposición de momento se hará un modelo minimo sin meter las clases</li>
+            <li><strong>C&C</strong>componente & conector: familia de estilos sincrono, remotas http</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 7 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">25/11/2026</span>
+      <span class="hora">12:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 7</h3>
+        <span class="lugar"> Sala Hedy Lamar Escuela de Ingenieria Informatica</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>DAO y data mapper</li>
+            <li>Integración del dominio de autenticación con la capa de aplicación y el controlador de identificarse</li>
+            <li>Script de creación de la base de datos y datos de prueba (para el caso Identificarse se generaran unos pocos casos pensados mientras que cuando ya este la aplicacion mas completa se usara java faker)</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>DAO:</strong>JDBC sin ORM, con un mapper que convierte las filas en el objeto de dominio y el servicio depende de la interfaz del DAO</li>
+            <li><strong>JavaFaker:</strong> Víctor añade la dependencia a Gradle, pero no se usa hasta el sprint 2. Para el sprint 1 los datos de prueba son pocos y escritos a mano en el script SQL.</li>
+            <li><strong>Contraseñas:</strong> Se guardan cifradas con BCrypt, en línea con la restricción RE-1. Víctor lo implementa en el servicio de autenticación.</li>
+            <li><strong>Autenticación:</strong> Juan integra en la rama <code>develop</code> y comprueba el login con un empleado de prueba.</li>
+            <li><strong>Base de datos: </strong>Los datos de prueba incluirán empleados activos y no activos (vacaciones, baja temporal, etc) para poder probar los tres errores de Identificarse: email inexistente, contraseña incorrecta y empleado no activo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 8 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">26/11/2026</span>
+      <span class="hora">12:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 8</h3>
+        <span class="lugar"> Aula laboratorio Jueves PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Review session del primer incremento: demostración del caso de uso Identificarse</li>
+            <li>Feedback de los profesores</li>
+            <li>Retrospectiva del sprint 1</li>
+            <li>Planificación del sprint 2</li>
+            <li>¿GanttProject, ProjectLIbre o Microsoft Project?</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Demostración: </strong>Julio, al ser quien lleva la planificación del proyecto, en todas las review session tendrá el rol de recorder. Se usa la herramienta de google "roll dice" que sirve para simular dados de un numero diferente de caras. Cada uno de los tres desarrolladores escoge un numero diferente y aquel cuyo numero coincida con el que salga al lanzar el dado en roll dice tendrá el rol de moderador. En esta sesión Victor ejerció el rol de moderador.</li>
+            <li><strong>Feedback: </strong>El profesor del laboratorio da el visto bueno, tras pedir que los diagramas tengan más detalles en la versión final (aunque al ser incremental y estar al principio es adecuado que no este todo)</li>
+            <li><strong>Retrospectiva: </strong>No habia suficiente tiempo o no nos supimos gestionar bien, para la siguiente semana intentaremos planificar de forma que podamos cumplir todos los objetivos</li>
+            <li><strong>Planificación sprint 2: </strong>Julio crea en GitLab los issues que se estiam abordar (termianr uses styles, modelo de datos incremento 2, controladores, etc)</li> 
+            <li><strong>Se elige GanttProject porque Julio ya esta familiarizado con este programa</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 9 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">27/11/2026</span>
+      <span class="hora">10:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 9</h3>
+        <span class="lugar"> Cafeteria de la Escuela de Ingenieria Informatica</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Reparto issues sprint 2</li>
+            <li>Mockups del segundo incremento</li>
+            <li>Ampliación del modelo de datos</li>
+            <li>Datos de prueba para el incremento 2</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Reparto issues: </strong>Se reparten los issues del sprint 2 con <code>scrum.vote</code>, teniendo en cuenta la disponibilidad de cada miembro.</li>
+            <li><strong>Mockups: </strong> Gabriela se encarga de diseñar los mockups del segundo incremento</li>
+            <li><strong>Modelo de datos: </strong>Victor ampliara el resultado del primer incremento con lo que necesitamos para el segundo</li>
+            <li><strong>Datos de prueba: </strong>Ya con java faker Victor se encarga de crear los datos necesarios para las pruebas</li>
+            <li><strong>Reparto resultante:</strong> Juan hace servicios y dominio y termina el uses style. Víctor hace el modelo de datos del sprint 2 y el JDBC. Gabriela hace los controladores de los casos de uso del segundo incremento y los mockups. Julio hace la red de actividades del incremento 2, pone al dia el informe, la pagina web y Gantt.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 10 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">1/12/2026</span>
+      <span class="hora">9:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 10</h3>
+        <span class="lugar"> Aula laboratorio Martes PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Diagram de despliegue</li>
+            <li>Estilo de generalización</li>
+            <li>Componentes y conectores</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Despliegue:</strong> Muestra el contenedor de la aplicación, el contenedor de PostgreSQL, los puertos (8080 HTTP y 5432 JDBC) y la correspondencia con las capas lógicas. Juan se encarga del nodo (máquina virtual de la Escuela) y del contenedor de la aplicación, y Víctor del contenedor de PostgreSQL y de los caminos de comunicación con su protocolo.</li>
+            <li><strong>Generalización:</strong> Se documenta cómo se trata cada herencia de diseño (Rol, vinculación y disponibilidad del empleado, usuario/cliente), de forma coherente con el modelo de datos. Se encarga Gabriela.</li>
+            <li><strong>C&amp;C:</strong> Entre los cuatro se decide el estilo y Víctor hará el diagrama de componentes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 11 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">1/12/2026</span>
+      <span class="hora">13:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 11</h3>
+        <span class="lugar"> Sala Hedy Lamar Escuela de Ingenieria Informatica</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Criterio de organización de paquetes</li>
+            <li>Asignación de clases y casos de uso a los módulos</li>
+            <li>Descomposición</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Descomposición: </strong>Juan finalizará el diagrma de descomposición, esta vez ya completo</li>
+            <li><strong>Criterio:</strong> Primero por capa y dentro de cada una por subdominio (autenticación, pistas y mantenimiento). El dominio queda dentro de la capa de aplicación.</li>
+            <li><strong>Asignación:</strong> Víctor asigna las clases de persistencia, Gabriela los controladores y vistas, y Juan los servicios y el dominio. Julio comprueba que cada caso de uso aparece asignado.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 12 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">3/12/2026</span>
+      <span class="hora">12:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 12</h3>
+        <span class="lugar"> Aula laboratorio Jueves PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Review session del segundo incremento </li>
+            <li>Pedir feedback al profesor de laboratorio</li>
+            <li>Retrospectiva del sprint 2</li>
+            <li>Planificación del sprint 3</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Demostración: </strong>Julio es recorder y el moderador se elige con roll dice entre los dos desarrolladores que no les ha tocado. Esta vez ejerció de moderador Juan</li>
+            <li><strong>Feedback: </strong>Le enseñamos al profesor lo que llevamos hecho. Nos propone que ciertos diagramas se pueden dividir en dos para mantener la comprensibilidad</li>
+            <li><strong>Retrospectiva: </strong>Esta semana al no tener parciales le hemos podido dedicar más tiempo y no solo se han completado todos los objetivos sino que estamos trabajando con un poco de margen</li>
+            <li><strong>Planificación sprint 3: </strong>Julio crea en el GitLab los issues del tercer incremento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 13 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">6/12/2026</span>
+      <span class="hora">11:00</span>
+      <span class="nota">Del 4 al 8 (ambos incluidos) hemos tenido clase</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 13</h3>
+        <span class="lugar"> No presencial (discord)</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Acabar los DAOs y el modelo de datos final</li>
+            <li>Revisión del uses style frente al código real</li>
+            <li>Diagramas de secuencia de los dos casos de uso exigidos</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Vistas:</strong> Gabriela completa las plantillas Thymeleaf de Registrar fin de uso y Registrar recepción de pista reparada.</li>
+            <li><strong>Planificación:</strong> Julio actualiza el Gantt y avanza el informe de gestión de recursos.</li>
+            <li><strong>Diagramas:</strong> Victor y Juan reparten los diagramas de secuencia (uno cada uno). Juan comprueba que el uses style no tenga ciclos y coincida con los imports.</li>
+            <li><strong>Reparto de diagramas:</strong> Juan hace la secuencia de Consultar pistas en mantenimiento y Víctor la de Registrar recepción de pista reparada.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 14 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">10/12/2026</span>
+      <span class="hora">12:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 14</h3>
+        <span class="lugar"> Aula laboratorio Jueves PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Review session del tercer incremento</li>
+            <li>Feedback de los profesores</li>
+            <li>Retrospectiva del sprint 3</li>
+            <li>Planificación hasta la entrega</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Demostración: </strong>Julio es recorder y esta vez ejercerá de moderador Gabriela al ser el unico desarrollador que no habia tenido este rol.</li>
+            <li><strong>Feedback: </strong>El profesor nos señala cosas que deberiamos corregir en algunso artefactos de la parte de planificacion. Julio incorpora las modificaciones adecuadas. Le volvemos a preguntar por los recursos de maquina virtual y nos dice que en poco tiempo nos dira.</li>
+            <li><strong>Retrospectiva: </strong>No vamos mal pero nos hemos confiado un poco, estimamos que los ultimos dias antes de la entrega seran bastante intensivos</li>
+            <li><strong>Planificación: </strong>Julio lanza los issues que quedan hasta el dia de la entrega. Se considera que en la ultima parte al ir más justos de tiempo haremos solo las reuniones si de verdad hacen falta</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 15 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">12/12/2026</span>
+      <span class="hora">11:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 15</h3>
+        <span class="lugar"> Discord (no presencial)</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Repartir algunas de las tareas de Juan entre el resto</li>
+            <li>Se nos comunica que los recursos que pedimos a los tecnicos se nos dara en los siguientes dias y aunque se entrega el martes 22 podremos seguir trabajando en cosas del despliegue pasada esa fecha </li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Reparto informal temporal:</strong> Julio, como Maintainer, ayuda con los merges y las revisiones. Víctor y Gabriela asumen los diagramas de secuencia pendientes. Juan se queda con documentación y revisión de diagramas. Ademas, Julio añade esto al registro de incidencias describiendo este plan de contingencia informal</li>
+            <li><strong>Despliegue:</strong> Se decide que aunque se seguira trabajando en cosas de despliegue pasado el plazo de entrega la planificacion solo sera hasta la fecha de entrega.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 16 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">17/12/2026</span>
+      <span class="hora">12:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 16</h3>
+        <span class="lugar"> Aula laboratorio Jueves PDSC</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Correciones derivadas de la review session 3 y hablar con el profesor</li>
+            <li>Pruebas finales con los datos de prueba</li>
+            <li>Informar a los dos miembros que no han podido asistir de los avances realizados</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Correcciones:</strong> Gabriela rehace los diagramas de secuencia largos y los divide con fragmentos <code>ref</code>. Víctor ajusta el modelo de datos a las observaciones del profesor.</li>
+            <li><strong>Pruebas:</strong> Víctor prueba las alternativas de Registrar fin de uso y Añadir incidencias. Gabriela prueba las de Registrar recepción de pista reparada. Desde ahora cada fallo se abre como issue con etiqueta <code>bug</code> y los pasos para reproducirlo.</li>
+            <li><strong>Información a ausentes:</strong> Víctor y Gabriela resumen lo acordado por WhatsApp al acabar el laboratorio.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 17 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">19/12/2026</span>
+      <span class="hora">17:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 17</h3>
+        <span class="lugar"> Discord (no presencial)</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Coherencia entre el código, modelos Astah y el documento del proyecto</li>
+            <li>Balance del proyecto: objetivos planificados frente a objetivos cumplidos</li>
+            <li>Lecciones aprendidas</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Coherencia:</strong>Juan contrasta el uses style y la descomposición con el código. Víctor contrasta el script de BD con el modelo de datos. Gabriela contrasta los diagramas de secuencia con los controladores. Julio cierra el Gantt y calcula el coste final.</li>
+            <li><strong>Balance:</strong>Julio redacta el documento y los demás aportan su lista de elementos no realizados o no previstos.</li>
+            <li><strong>Lecciones:</strong>Todos escriben un parrafo exponiendo aquello que considera haber aprendido, los cuatro puntos de vista juntos sirven para poder hacer mejor futuros proyectos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REUNIÓN 18 -->
+  <div class="evento" tabindex="0">
+    <div class="fecha-col">
+      <span class="fecha">21/12/2026</span>
+      <span class="hora">11:00</span>
+    </div>
+    <div class="punto-col">
+      <span class="punto"></span>
+    </div>
+    <div class="acta-card">
+      <div class="acta-header">
+        <h3>Reunión 18</h3>
+        <span class="lugar"> Discord (no presencial)</span>
+      </div>
+      <div class="acta-body">
+        <div class="seccion">
+          <span class="label">Asistentes</span>
+          <div class="chips">
+            <span class="chip">Julio</span>
+            <span class="chip">Juan</span>
+            <span class="chip">Víctor</span>
+            <span class="chip">Gabriela</span>
+          </div>
+        </div>
+        <div class="seccion">
+          <span class="label">Temas tratados</span>
+          <ul>
+            <li>Entrega del proyecto</li>
+            <li>Preparación defensa y reparto de intervenciones</li>
+          </ul>
+        </div>
+        <div class="seccion acuerdos">
+          <span class="label">Acuerdos</span>
+          <ul>
+            <li><strong>Entrega:</strong>Julio sube todo al campus virtual. Además, desde el principio del proyecto los profesores estaban en el Gitlab con rol de Reporter (por si acaso Juan lo verifica durante la reunión)</li>
+            <li><strong>Defensa:</strong> Julio expone la planificación y gestión, Juan la arquitectura y el despliegue, Víctor el modelo de datos, la persistencia y el C&amp;C y Gabriela los mockups, los casos de uso en diseño</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
 </div>
 
-<a href="{{ '/' | relative_url }}" class="btn">Volver</a>
+<div class="acciones-pie">
+  <a href="{{ '/' | relative_url }}" class="btn">← Volver</a>
+</div>
