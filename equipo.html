@@ -2,18 +2,281 @@
 layout: tres-columnas
 title: Equipo
 ---
+{% raw %}
+<style>
+  .tabla-scroll { overflow-x: auto; margin-bottom: 1rem; }
+
+  /* Tabla principal */
+  .tabla-equipo { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .tabla-equipo > thead > tr > th,
+  .tabla-equipo > tbody > tr > td {
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    border-bottom: 2px solid #2b2b2b;
+  }
+  .tabla-equipo > thead > tr > th { border-top: 2px solid #2b2b2b; }
+
+  /* Botón de cada fila */
+  .ver-ficha {
+    min-width: 7.5rem;
+    padding: 0.3rem 0.7rem;
+    background: #b9573f;
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    border: 2px solid #2b2b2b;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ver-ficha:hover { background: #c9654b; }
+  .ver-ficha[aria-expanded="true"] { background: #2b2b2b; }
+  .ver-ficha:focus-visible { outline: 3px solid #2b2b2b; outline-offset: 2px; }
+
+  .sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* Ficha desplegable */
+  .tabla-equipo > tbody > tr.ficha-fila > td { padding: 0.8rem 0; }
+  .ficha {
+    background: #fff7ec;
+    border: 3px solid #2b2b2b;
+    border-radius: 10px;
+    padding: 0.4rem 0.9rem 0.9rem;
+    text-align: left;
+  }
+  .ficha h3 { margin: 0.4rem 0 0.2rem; font-size: 1.05rem; }
+  .ficha h4 { margin: 0.9rem 0 0.4rem; font-size: 0.9rem; }
+  .ficha .alias { font-size: 0.8rem; font-weight: normal; opacity: 0.8; }
+  .ficha p { margin: 0.2rem 0; font-size: 0.85rem; }
+
+  /* Tabla de estatus */
+  .tabla-estatus { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+  .tabla-estatus th, .tabla-estatus td {
+    padding: 0.3rem 0.4rem;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid rgba(43, 43, 43, 0.35);
+  }
+  .tabla-estatus thead th { background: #b9573f; color: #fff; }
+  .tabla-estatus .fechas { display: block; font-size: 0.68rem; font-weight: normal; }
+  .tabla-estatus .escala { font-style: italic; }
+
+  /* Gráficos de radar */
+  .radares { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1rem; }
+  .radar { flex: 1 1 20rem; max-width: 24rem; margin: 0; }
+  .radar figcaption { text-align: center; font-weight: bold; font-size: 0.85rem; }
+  .radar svg { display: block; width: 100%; height: auto; }
+  .rd-grid { fill: none; stroke: #2b2b2b; stroke-opacity: 0.2; }
+  .rd-eje { stroke: #2b2b2b; stroke-opacity: 0.2; }
+  .rd-area { fill: #b9573f; fill-opacity: 0.28; stroke: #b9573f; stroke-width: 2.5; }
+  .rd-punto { fill: #b9573f; stroke: #2b2b2b; stroke-width: 1.5; }
+  .rd-etq { font-size: 12px; fill: #2b2b2b; }
+</style>
 
 <h1>Información del equipo</h1>
+<p>Pulsa «Ver ficha» para consultar la disponibilidad y las habilidades de cada miembro.</p>
+{% endraw %}
+<a href="{{ '/PlantillaEquipo.xlsx' | relative_url }}" class="btn" download>⬇ Descargar plantilla del equipo (.xlsx)</a>
+{% raw %}
 
-<table>
-  <thead>
-    <tr><th>Nombre</th><th>Rol</th><th>Contacto</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Miembro 1</td><td>Rol 1</td><td>correo1@ejemplo.com</td></tr>
-    <tr><td>Miembro 2</td><td>Rol 2</td><td>correo2@ejemplo.com</td></tr>
-    <tr><td>Miembro 3</td><td>Rol 3</td><td>correo3@ejemplo.com</td></tr>
-  </tbody>
-</table>
+<div class="tabla-scroll">
+  <table class="tabla-equipo">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Rol</th>
+        <th>Contacto</th>
+        <th><span class="sr">Ficha</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-id="julio">
+        <td>Julio Herrera Ruiz</td>
+        <td>Gestor del proyecto y Scrum Master</td>
+        <td><a href="mailto:julio.herrera22@estudiantes.uva.es">julio.herrera22@estudiantes.uva.es</a></td>
+        <td><button type="button" class="ver-ficha" aria-expanded="false" aria-controls="ficha-julio">Ver ficha</button></td>
+      </tr>
+      <tr data-id="juan">
+        <td>Juan Horrillo Crespo</td>
+        <td>Gestor de Git</td>
+        <td><a href="mailto:juan.horrillo22@estudiantes.uva.es">juan.horrillo22@estudiantes.uva.es</a></td>
+        <td><button type="button" class="ver-ficha" aria-expanded="false" aria-controls="ficha-juan">Ver ficha</button></td>
+      </tr>
+      <tr data-id="victor">
+        <td>Víctor Elvira Fernández</td>
+        <td>Desarrollo</td>
+        <td><a href="mailto:victor.elvira22@estudiantes.uva.es">victor.elvira22@estudiantes.uva.es</a></td>
+        <td><button type="button" class="ver-ficha" aria-expanded="false" aria-controls="ficha-victor">Ver ficha</button></td>
+      </tr>
+      <tr data-id="gabriela">
+        <td>Gabriela Fengzhen Alonso Ubeda</td>
+        <td>Desarrollo</td>
+        <td><a href="mailto:gabrielafengzhen.alonso@estudiantes.uva.es">gabrielafengzhen.alonso@estudiantes.uva.es</a></td>
+        <td><button type="button" class="ver-ficha" aria-expanded="false" aria-controls="ficha-gabriela">Ver ficha</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<noscript><p>Activa JavaScript para ver las fichas del equipo.</p></noscript>
+
+<script>
+(function () {
+  /* ======================================================
+     DATOS (lo único que hay que editar)
+     estatus: [concepto, escala, [ronda1, ronda2, ronda3, ronda4]]
+     tec / soc: [habilidad, nivel de 0 a 5]
+     ====================================================== */
+  const RONDAS = [
+    ['Ronda 1', '16/11 a 22/11'],
+    ['Ronda 2', '23/11 a 29/11'],
+    ['Ronda 3', '30/11 a 6/12'],
+    ['Ronda 4', '7/12 a 12/12']
+  ];
+  const MAX = 5;
+  const DISP = 'L-M-V / mañanas hasta las 14';
+
+  const PERSONAS = {
+    julio: {
+      nombre: 'Julio Herrera Ruiz', alias: 'Julio', whatsapp: '',
+      estatus: [
+        ['Capacidad horaria', '20h/semana', ['5', '6', '', '']],
+        ['Disponibilidad', DISP, ['L a las 10', 'M a las 13', '', '']],
+        ['Estrés', '0 (mín) a 5 (máx)', ['1 (tareas)', '3 (examen PDSC)', '1 (tareas)', '5 (examen IEII)']]
+      ],
+      tec: [['Reporting', 5], ['Java', 3], ['JavaScript', 3], ['SysOP-Linux', 3], ['Web-dev', 2]],
+      soc: [['Comunicador', 4], ['Mediador', 3], ['Organizador', 4], ['Conseguidor', 3],
+            ['Crítico', 4], ['Iniciador', 3], ['Compromiso', 5]]
+    },
+    juan: {
+      nombre: 'Juan Horrillo Crespo', alias: 'Juan', whatsapp: '',
+      estatus: [
+        ['Capacidad horaria', '12h/semana', ['5', '6', '', '']],
+        ['Disponibilidad', DISP, ['L a las 10', 'M a las 13', '', '']],
+        ['Estrés', '0 (mín) a 5 (máx)', ['5 (examen PDSyC)', '1 (tarea PyS)', '', '']]
+      ],
+      tec: [['Reporting', 2], ['Java', 4], ['JavaScript', 2], ['SysOP-Linux', 5], ['Web-dev', 1]],
+      soc: [['Comunicador', 1], ['Mediador', 2], ['Organizador', 4], ['Conseguidor', 1],
+            ['Crítico', 4], ['Iniciador', 4], ['Compromiso', 5]]
+    },
+    victor: {
+      nombre: 'Víctor Elvira Fernández', alias: 'Víctor', whatsapp: '',
+      estatus: [
+        ['Capacidad horaria', '12h/semana', ['5', '6', '', '']],
+        ['Disponibilidad', DISP, ['L a las 10', 'M a las 13', '', '']],
+        ['Estrés', '0 (mín) a 5 (máx)', ['5 (examen PDSyC)', '1 (tarea PyS)', '', '']]
+      ],
+      tec: [['Reporting', 2], ['Java', 4], ['JavaScript', 2], ['SysOP-Linux', 5], ['Web-dev', 1]],
+      soc: [['Comunicador', 1], ['Mediador', 2], ['Organizador', 4], ['Conseguidor', 1],
+            ['Crítico', 4], ['Iniciador', 4], ['Compromiso', 5]]
+    },
+    gabriela: {
+      nombre: 'Gabriela Fengzhen Alonso Ubeda', alias: 'Gabriela', whatsapp: '',
+      estatus: [
+        ['Capacidad horaria', '12h/semana', ['5', '6', '', '']],
+        ['Disponibilidad', DISP, ['L a las 10', 'M a las 13', '', '']],
+        ['Estrés', '0 (mín) a 5 (máx)', ['5 (examen PDSyC)', '1 (tarea PyS)', '', '']]
+      ],
+      tec: [['Reporting', 2], ['Java', 4], ['JavaScript', 2], ['SysOP-Linux', 5], ['Web-dev', 1]],
+      soc: [['Comunicador', 1], ['Mediador', 2], ['Organizador', 4], ['Conseguidor', 1],
+            ['Crítico', 4], ['Iniciador', 4], ['Compromiso', 5]]
+    }
+  };
+
+  /* ======================================================
+     RENDER
+     ====================================================== */
+  const esc = s => String(s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const f1 = v => v.toFixed(1);
+
+  // Gráfico de radar en SVG (equivalente a los de la hoja de Excel)
+  function radar(titulo, items) {
+    const W = 360, H = 270, cx = W / 2, cy = 135, R = 68, n = items.length;
+    const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+    const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+    const poly = pts => pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ');
+    let g = '';
+
+    for (let nivel = 1; nivel <= MAX; nivel++) {
+      g += `<polygon class="rd-grid" points="${poly(items.map((_, i) => pt(i, R * nivel / MAX)))}"/>`;
+    }
+    items.forEach((_, i) => {
+      const [x, y] = pt(i, R);
+      g += `<line class="rd-eje" x1="${cx}" y1="${cy}" x2="${f1(x)}" y2="${f1(y)}"/>`;
+    });
+
+    const datos = items.map(([, v], i) => pt(i, R * v / MAX));
+    g += `<polygon class="rd-area" points="${poly(datos)}"/>`;
+    datos.forEach(([x, y]) => { g += `<circle class="rd-punto" cx="${f1(x)}" cy="${f1(y)}" r="3.5"/>`; });
+
+    items.forEach(([nombre, v], i) => {
+      const [x, y] = pt(i, R + 12);
+      const c = Math.cos(ang(i)), s = Math.sin(ang(i));
+      const ancla = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle';
+      const dy = s > 0.5 ? 10 : s < -0.5 ? 0 : 4;
+      g += `<text class="rd-etq" x="${f1(x)}" y="${f1(y + dy)}" text-anchor="${ancla}">${esc(nombre)} (${v})</text>`;
+    });
+
+    const resumen = items.map(([nombre, v]) => nombre + ' ' + v).join(', ');
+    return `<figure class="radar"><figcaption>${esc(titulo)}</figcaption>` +
+           `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titulo + ': ' + resumen)}">${g}</svg></figure>`;
+  }
+
+  function tablaEstatus(filas) {
+    const cab = RONDAS.map(([r, f]) => `<th scope="col">${r}<span class="fechas">${f}</span></th>`).join('');
+    const cuerpo = filas.map(([concepto, escala, vals]) =>
+      `<tr><th scope="row">${esc(concepto)}</th><td class="escala">${esc(escala)}</td>` +
+      vals.map(v => `<td>${v ? esc(v) : '—'}</td>`).join('') + '</tr>').join('');
+    return `<div class="tabla-scroll"><table class="tabla-estatus"><thead><tr>` +
+           `<th scope="col">Concepto</th><th scope="col">Escala</th>${cab}</tr></thead>` +
+           `<tbody>${cuerpo}</tbody></table></div>`;
+  }
+
+  function ficha(p) {
+    return `<div class="ficha">
+      <h3>${esc(p.nombre)} <span class="alias">alias ${esc(p.alias)}</span></h3>
+      ${p.whatsapp ? `<p>WhatsApp: ${esc(p.whatsapp)}</p>` : ''}
+      <h4>Estatus por ronda</h4>
+      ${tablaEstatus(p.estatus)}
+      <div class="radares">
+        ${radar('Habilidades técnicas', p.tec)}
+        ${radar('Habilidades sociales', p.soc)}
+      </div>
+    </div>`;
+  }
+
+  /* ======================================================
+     BOTONES: una fila oculta tras cada miembro
+     ====================================================== */
+  document.querySelectorAll('.tabla-equipo tbody tr[data-id]').forEach(fila => {
+    const id = fila.dataset.id;
+    const p = PERSONAS[id];
+    const boton = fila.querySelector('.ver-ficha');
+    if (!p || !boton) return;
+
+    const detalle = document.createElement('tr');
+    detalle.className = 'ficha-fila';
+    detalle.id = 'ficha-' + id;
+    detalle.hidden = true;
+    detalle.innerHTML = '<td colspan="4"></td>';
+    fila.after(detalle);
+    const celda = detalle.querySelector('td');
+
+    boton.addEventListener('click', () => {
+      const abrir = detalle.hidden;
+      if (abrir && !celda.hasChildNodes()) celda.innerHTML = ficha(p);
+      detalle.hidden = !abrir;
+      boton.setAttribute('aria-expanded', String(abrir));
+      boton.textContent = abrir ? 'Ocultar ficha' : 'Ver ficha';
+    });
+  });
+})();
+</script>
+{% endraw %}
 
 <a href="{{ '/' | relative_url }}" class="btn">Volver</a>
