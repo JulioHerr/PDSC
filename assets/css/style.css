@@ -23,6 +23,13 @@
   box-sizing: border-box;
   font-size: 0.8rem;
 }
+.lateral img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 7rem); /* no se sale de la pantalla */
+  object-fit: contain;
+}
 .lateral.izq { left: 0; }
 .lateral.der { right: 0; }
 .lateral pre { white-space: pre-wrap; font-size: 0.72rem; }

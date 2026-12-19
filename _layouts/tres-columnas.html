@@ -1,15 +1,13 @@
 ---
 layout: default
 ---
-{% comment %}
-  Laterales configurables por página mediante front matter:
-    lateral_izq: planificacion.html   (por defecto)
-    lateral_der: patrones.html        (por defecto)
-  El valor es el nombre de un archivo de _includes/.
-{% endcomment %}
-{% assign izq = page.lateral_izq | default: 'planificacion.html' %}
-{% assign der = page.lateral_der | default: 'patrones.html' %}
+{% assign img_izq = page.lateral_izq | default: 'planificacion.jpeg' %}
+{% assign img_der = page.lateral_der | default: 'diseno.jpeg' %}
 
-<aside class="lateral izq">{% include {{ izq }} %}</aside>
-<aside class="lateral der">{% include {{ der }} %}</aside>
+<aside class="lateral izq">
+  <img src="{{ '/imagenes/' | append: img_izq | relative_url }}" alt="Planificación">
+</aside>
+<aside class="lateral der">
+  <img src="{{ '/imagenes/' | append: img_der | relative_url }}" alt="Diseño">
+</aside>
 {{ content }}
