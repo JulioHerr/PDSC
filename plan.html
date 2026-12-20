@@ -3,41 +3,143 @@ layout: tres-columnas
 title: Estructura de productos y de trabajo
 ---
 
+<style>
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .card-plan {
+    display: flex;
+    flex-direction: column;
+    background: #fff7ec;
+    border: 3px solid #2b2b2b;
+    border-radius: 10px;
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+  }
+  .card-plan h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+
+  /* Miniatura */
+  .card-plan .miniatura {
+    display: block;
+    margin-bottom: 0.7rem;
+    background: #fff;
+    border: 2px solid #2b2b2b;
+    border-radius: 6px;
+  }
+  .card-plan .miniatura img {
+    display: block;
+    width: 100%;
+    height: 9rem;
+    object-fit: contain;
+  }
+
+  /* Botones de la card (empujados al fondo para alinearlos) */
+  .card-acciones { display: flex; gap: 0.4rem; margin-top: auto; }
+  a.card-btn {
+    flex: 1;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+    background: #b9573f;
+    color: #fff;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 2px solid #2b2b2b;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  a.card-btn:hover { background: #c9654b; color: #fff; }
+  a.card-btn.secundario { background: #fff; color: #2b2b2b; }
+  a.card-btn.secundario:hover { background: #2b2b2b; color: #fff; }
+  a.card-btn:focus-visible { outline: 3px solid #2b2b2b; outline-offset: 2px; }
+</style>
+
 <h1>Estructura de productos y de trabajo</h1>
-<p><small>Borrador a partir del enunciado de la práctica; ajústalo a vuestro plan real.</small></p>
+<p>Cada diagrama se puede consultar en una pestaña nueva o descargar.</p>
 
-<h2>Estructura de productos</h2>
-<ul>
-  <li>Documento de diseño (<code>doc/</code>, PDF)
-    <ul>
-      <li>Entorno tecnológico y justificación de decisiones</li>
-      <li>Arquitectura y diseño del almacenamiento persistente</li>
-      <li>Mockups y casos de uso en diseño</li>
-      <li>Realización en diseño de los casos de uso</li>
-    </ul>
-  </li>
-  <li>Modelo «Design» (<code>models/</code>, Astah o Visual Paradigm)
-    <ul>
-      <li>Arquitectura lógica, descomposición, usos, herencia, componentes y conectores, despliegue</li>
-      <li>Modelo de datos y clases de diseño detallado</li>
-      <li>Diagramas de secuencia de 2 casos de uso</li>
-    </ul>
-  </li>
-  <li>Aplicación (<code>app/</code>): Identificarse, Consultar pistas en mantenimiento, Registrar fin de uso (con Añadir incidencias) y Registrar recepción de pista reparada</li>
-  <li>Presentación y demostración</li>
-</ul>
+<div class="grid-cards">
 
-<h2>Estructura de trabajo</h2>
-<ol>
-  <li>Selección del entorno tecnológico</li>
-  <li>Diseño arquitectónico</li>
-  <li>Diseño del almacenamiento persistente</li>
-  <li>Diseño de la interfaz y casos de uso en diseño</li>
-  <li>Diseño detallado (clases)</li>
-  <li>Realización en diseño de los casos de uso (secuencia)</li>
-  <li>Implementación y pruebas de los cuatro casos de uso</li>
-  <li>Documentación y entrega en GitLab</li>
-  <li>Presentación y defensa</li>
-</ol>
+  <div class="card-plan">
+    <h3>PBS alto nivel</h3>
+    <a class="miniatura" href="{{ '/pbsAlto.svg' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/pbsAlto.svg' | relative_url }}" alt="PBS de alto nivel" loading="lazy">
+    </a>
+    <div class="card-acciones">
+      <a class="card-btn" href="{{ '/pbsAlto.svg' | relative_url }}" target="_blank" rel="noopener">Ver</a>
+      <a class="card-btn secundario" href="{{ '/pbsAlto.svg' | relative_url }}" download="pbsAlto.svg">Descargar</a>
+    </div>
+  </div>
+
+  <div class="card-plan">
+    <h3>PBS</h3>
+    <a class="miniatura" href="{{ '/pbs.svg' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/pbs.svg' | relative_url }}" alt="PBS detallado" loading="lazy">
+    </a>
+    <div class="card-acciones">
+      <a class="card-btn" href="{{ '/pbs.svg' | relative_url }}" target="_blank" rel="noopener">Ver</a>
+      <a class="card-btn secundario" href="{{ '/pbs.svg' | relative_url }}" download="pbs.svg">Descargar</a>
+    </div>
+  </div>
+
+  <div class="card-plan">
+    <h3>PFS</h3>
+    <a class="miniatura" href="{{ '/pfd.svg' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/pfd.svg' | relative_url }}" alt="PFS" loading="lazy">
+    </a>
+    <div class="card-acciones">
+      <a class="card-btn" href="{{ '/pfd.svg' | relative_url }}" target="_blank" rel="noopener">Ver</a>
+      <a class="card-btn secundario" href="{{ '/pfd.svg' | relative_url }}" download="pfd.svg">Descargar</a>
+    </div>
+  </div>
+
+  <div class="card-plan">
+    <h3>WBS</h3>
+    <a class="miniatura" href="{{ '/wbs.svg' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/wbs.svg' | relative_url }}" alt="WBS" loading="lazy">
+    </a>
+    <div class="card-acciones">
+      <a class="card-btn" href="{{ '/wbs.svg' | relative_url }}" target="_blank" rel="noopener">Ver</a>
+      <a class="card-btn secundario" href="{{ '/wbs.svg' | relative_url }}" download="wbs.svg">Descargar</a>
+    </div>
+  </div>
+
+  <div class="card-plan">
+    <h3>Red de actividades</h3>
+    <a class="miniatura" href="{{ '/rda.drawio.svg' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/rda.drawio.svg' | relative_url }}" alt="Red de actividades" loading="lazy">
+    </a>
+    <div class="card-acciones">
+      <a class="card-btn" href="{{ '/rda.drawio.svg' | relative_url }}" target="_blank" rel="noopener">Ver</a>
+      <a class="card-btn secundario" href="{{ '/rda.drawio.svg' | relative_url }}" download="rda.drawio.svg">Descargar</a>
+    </div>
+  </div>
+
+  <div class="card-plan">
+    <h3>Diagrama de Gantt</h3>
+    <a class="miniatura" href="{{ '/pdsc.png' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/pdsc.png' | relative_url }}" alt="Diagrama de Gantt" loading="lazy">
+    </a>
+    <div class="card-acciones">
+      <a class="card-btn" href="{{ '/pdsc.png' | relative_url }}" target="_blank" rel="noopener">Ver</a>
+      <a class="card-btn secundario" href="{{ '/pdsc.png' | relative_url }}" download="pdsc.png">Descargar</a>
+    </div>
+  </div>
+
+  <div class="card-plan">
+    <h3>Diagrama de tareas</h3>
+    <a class="miniatura" href="{{ '/tareas.png' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/tareas.png' | relative_url }}" alt="Diagrama de tareas" loading="lazy">
+    </a>
+    <div class="card-acciones">
+      <a class="card-btn" href="{{ '/tareas.png' | relative_url }}" target="_blank" rel="noopener">Ver</a>
+      <a class="card-btn secundario" href="{{ '/tareas.png' | relative_url }}" download="tareas.png">Descargar</a>
+    </div>
+  </div>
+
+</div>
 
 <a href="{{ '/' | relative_url }}" class="btn">Volver</a>
