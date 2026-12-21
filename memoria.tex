@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{svg}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{rotating}
+\usepackage{caption}
+\usepackage{csquotes}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[acronym,toc,nomain,noredefwarn]{glossaries}
+\makenoidxglossaries
+
+\setlist{itemsep=2pt, topsep=4pt}
+\captionsetup{font=small, labelfont=bf}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newacronym{pbs}{PBS}{Product Breakdown Structure}
+\newacronym{pfd}{PFD}{Product Flow Diagram}
+\newacronym{wbs}{WBS}{Work Breakdown Structure}
+\newacronym{rda}{RDA}{Red de Actividades}
+\newacronym{uml}{UML}{Unified Modeling Language}
+\newacronym{cu}{CU}{Caso de Uso}
+\newacronym{xp}{XP}{Extreme Programming}
+\newacronym{dsdm}{DSDM}{Dynamic Systems Development Method}
+\newacronym{cpm}{CPM}{Critical Path Method}
+\newacronym{rag}{RAG}{Red Amber Green}
+\newacronym{eva}{EVA}{Earned Value Analysis}
+\newacronym{pv}{PV}{Planned Value}
+\newacronym{bcws}{BCWS}{Budgeted Cost of Work Scheduled}
+\newacronym{ev}{EV}{Earned Value}
+\newacronym{bcwp}{BCWP}{Budgeted Cost of Work Performed}
+\newacronym{ac}{AC}{Actual Cost}
+\newacronym{acwp}{ACWP}{Actual Cost of Work Performed}
+\newacronym{sv}{SV}{Schedule Variance}
+\newacronym{tv}{TV}{Time Variance}
+\newacronym{cv}{CV}{Cost Variance}
+\newacronym{cpi}{CPI}{Cost Performance Index}
+\newacronym{spi}{SPI}{Schedule Performance Index}
+\newacronym{bac}{BAC}{Budget At Completion}
+\newacronym{eac}{EAC}{Estimate At Completion}
+\newacronym{sac}{SAC}{Schedule At Completion}
+\newacronym{teac}{TEAC}{Time Estimate At Completion}
+\newacronym{scm}{SCM}{Software Configuration Management}
+\newacronym{ccb}{CCB}{Change Control Board}
+\newacronym{rgpd}{RGPD}{Reglamento General de Protección de Datos}
+\newacronym{sgbd}{SGBD}{Sistema Gestor de Bases de Datos}
+\newacronym{jdbc}{JDBC}{Java Database Connectivity}
+\newacronym{dao}{DAO}{Data Access Object}
+
+\definecolor{ragv}{HTML}{D9EAD3}
+\definecolor{raga}{HTML}{FFE699}
+\definecolor{ragr}{HTML}{F4B183}
+\definecolor{azul}{HTML}{CFE2F3}
+\definecolor{gris}{HTML}{EDEDED}
+\definecolor{critc}{HTML}{FCE4D6}
+
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash\hsize=#1\hsize}X}
+
+\title{Memoria PyDSC2026}
+\author{Julio Herrera Ruiz, Victor Elvira Fernandez, Juan Horrillo Crespo, Gabriela Alonso Úbeda}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{\fill}
+
+    {\Large Universidad de Valladolid\par}
+    {\large Doble titulación: Grado en Ingeniería Informática y Grado en Estadística\par}
+    {\large Planificación y Diseño de Sistemas Computacionales\par}
+
+    \vspace{3cm}
+
+    {\Huge\bfseries Memoria PyDSC2026\par}
+
+    \vspace{2cm}
+
+    {\large
+    Julio Herrera Ruiz\\
+    Victor Elvira Fernandez\\
+    Juan Horrillo Crespo\\
+    Gabriela Alonso Úbeda\par}
+
+    \vspace{2cm}
+
+    {\large Curso 2026-2027\par}
+    {\large \today\par}
+
+    \vspace*{\fill}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\section{Introducción}
+\label{sec:introduccion}
+
+El proyecto PyDSC2026 es un proyecto subcontratado (\textit{outsourced project}). PistaLibre, la empresa que gestiona una red de complejos deportivos en los que se
+alquilan pistas por horas, ha encargado a nuestro equipo el diseño de la arquitectura general de su sistema de información y el diseño e implementación de una parte
+reducida de él: los casos de uso \textit{Identificarse}, \textit{Consultar pistas del complejo que están en mantenimiento}, \textit{Registrar fin de uso de pista} (con
+su caso de uso secundario \textit{Añadir incidencias}) y \textit{Registrar recepción de pista reparada}. El resto del sistema queda fuera del alcance, pero la
+arquitectura debe tener en cuenta su futura integración.
+
+Este documento recoge la planificación y la gestión del proyecto: el enfoque de desarrollo elegido, el plan de actividades, la asignación de recursos y el sistema de
+monitorización y control. El diseño y la implementación del sistema se documentan por separado.
+
+\subsection{Naturaleza del proyecto}
+\label{sec:naturaleza-del-proyecto}
+
+Las características del proyecto condicionan la forma de planificarlo y de gestionarlo:
+
+\begin{itemize}
+    \item \textbf{Proyecto subcontratado}. Existe una relación cliente--proveedor: PistaLibre aporta los requisitos, los casos de uso y el modelo del dominio, y nuestro
+equipo se compromete a entregar un diseño y una aplicación parcial dentro de un plazo fijo. 
+    \item \textbf{Usuarios obligatorios} (\textit{compulsory users}). Los usuarios del subsistema que se desarrolla son empleados de PistaLibre (gerente de complejo,
+recepción y operario de mantenimiento) que deberán utilizarlo como parte de su trabajo, sin posibilidad de elegir alternativa. En estos casos la facilidad de uso y la
+adecuación de la interfaz a cada rol pesan más que la capacidad de atraer al usuario, y por eso se diseña una interfaz distinta para cada tipo de actor.
+    \item \textbf{Sistema de información}. No es un sistema de control embebido ni de tiempo real. Los sistemas orientados a datos son sistemas de información con una
+base de datos sustancial, mientras que los orientados a procesos son sistemas de control embebido. El modelo del dominio (complejos, pistas, reservas, usos, mantenimiento,
+facturación) y la necesidad de un modelo de datos persistente indican que PyDSC2026 está orientado a datos antes que a procesos.
+    \item \textbf{Dirigido por producto} (\textit{product-driven}). El producto está definido desde el principio, tanto en sus funcionalidades (cuatro casos de uso) como
+en sus entregables (\texttt{doc/}, \texttt{models/} y \texttt{app/}). Por eso la planificación parte de los productos que hay que obtener y no de los procesos que se
+seguirán para obtenerlos.
+\end{itemize}
+
+\subsection{Partes interesadas}
+\label{sec:partes-interesadas}
+
+La Tabla~\ref{tab:stakeholders} identifica las partes interesadas del proyecto, su interés y su influencia sobre él.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{R{0.9} R{2.0} R{0.5} R{0.6}}
+\toprule
+\textbf{Parte interesada} & \textbf{Papel e interés en el proyecto} & \textbf{Influencia} \\
+\midrule
+PistaLibre (parte contratante) & Cliente que aporta requisitos, casos de uso y modelo del dominio y que valorará los entregables. Puede contratar en el futuro una parte mucho mayor del sistema. & Alta \\
+Equipo de proyecto & Gestor de proyecto y tres desarrolladores que planifican, diseñan, implementan y documentan. & Alta  \\
+Empleados de los complejos: gerente, recepción y operario de mantenimiento & Usuarios obligatorios del subsistema de empleados. Necesitan una interfaz adaptada a su rol y que respete las reglas de negocio. & Media \\
+Personal de las empresas de mantenimiento asociadas y clientes & Usuarios de partes del sistema que no se desarrollan (órdenes de reparación, subsistema de clientes). La arquitectura debe permitir integrarlos. & Baja \\
+Oficinas centrales de PistaLibre & Gestionan complejos, empleados, tarifas y facturación, partes excluidas de este desarrollo. & Baja \\
+Autoridad de protección de datos & Origina la restricción RE-1: el sistema debe tener en cuenta el \acrshort{rgpd}. & Media \\
+\bottomrule
+\end{tabularx}
+\caption{Partes interesadas del proyecto PyDSC2026.}
+\label{tab:stakeholders}
+\end{table}
+
+\subsection{Caso de negocio}
+\label{sec:caso-de-negocio}
+
+El caso de negocio justifica por qué merece la pena emprender el proyecto. PistaLibre necesita sustituir la gestión manual de las operaciones de sus complejos por un sistema
+que respete sus reglas de negocio. Para reducir el riesgo, encarga primero una parte pequeña del sistema a un equipo que no conoce, de modo que pueda valorar su forma de
+trabajar antes de encargarle una parte mucho mayor.
+
+A continuación se resumen los beneficios, los riesgos y el criterio de éxito del proyecto, identificados por el equipo en una sesión de \textit{brainstorming}:
+
+\begin{itemize}
+    \item \textbf{Beneficios para PistaLibre} Registro de las incidencias de las pistas y seguimiento de su mantenimiento, con interfaces adaptadas a cada empleado. Además,
+puede evaluar al proveedor con una inversión y un riesgo reducidos antes de contratar el resto del sistema.
+    \item \textbf{Beneficios para el equipo} Posibilidad de que se le contrate el resto del sistema y experiencia en diseño arquitectónico y gestión de proyectos. 
+    \item \textbf{Riesgos principales} Plazo fijo y ajustado. Equipo pequeño con horarios poco compatibles y entregables exigentes.
+    \item \textbf{Criterio de éxito} Entrega completa en plazo, arquitectura coherente con el diseño de casos de uso y código que se comporte según lo esperado ante
+situaciones válidas e inválidas. 
+\end{itemize}
+
+\section{Selección del enfoque del proyecto}
+\label{sec:seleccion-del-enfoque-del-proyecto}
+
+La incertidumbre de este proyecto no está en qué hay que construir, ya que se dispone de los requisitos, el modelo del dominio y los casos de uso especificados. Está en
+cómo hacer el modelo de datos, la interfaz, con qué estilo hacer los diagramas, etc. Los factores que han influido en la selección del enfoque del proyecto han sido:
+
+\begin{itemize}
+    \item El equipo tiene maximo un mes para llevar a cabo el proyecto
+    \item El equipo es pequeño y sus horarios van en contra del trabajo presencial de forma habitual.
+    \item La realimentación está disponible en momentos puntuales: dos sesiones de laboratorio por semana con los profesores de la asignatura.
+    \item No hay usuarios que reciban entregas parciales. Los profesores no reciben nada hasta que el proyecto se da por terminado.
+    \item La entrega exige diseñar y documentar la arquitectura mediante diez diagramas \gls{uml}, además de implementar cuatro casos de uso relacionados entre sí.
+\end{itemize}
+
+Algunos de los enfoques que se han considerado para afrontar el proyecto son los siguientes.
+
+\textbf{Modelo en cascada (\textit{plan-driven})}. Organiza el trabajo en una secuencia lineal de fases y es adecuado cuando los requisitos son estables y la tecnología
+es conocida por el equipo. Como las fases de requisitos y análisis ya están realizadas, se consideró en principio como opción. Se descartó porque obligaría a validar
+todo al final, cuando corregir un error es más costoso. Además, un único producto final no permite aprovechar las sesiones de laboratorio como puntos de validación
+intermedios.
+
+\textbf{Modelo en espiral}. Es un enfoque dirigido por riesgos: cada vuelta comienza con un análisis de los riesgos y los reduce mediante prototipos antes de desarrollar
+el producto. Se descartó porque en este proyecto los requisitos están fijados y los riesgos principales se conocen desde el inicio, por lo que repetir en cada vuelta el
+análisis de riesgos y la construcción de prototipos supondría un sobrecoste desproporcionado para un plazo de un mes. Por ello no se realiza una gestión formal de riesgos:
+los problemas que surgen durante el desarrollo se anotan en un registro de incidencias y se abordan con medidas concretas.
+
+
+\subsection{Enfoque elegido: desarrollo incremental}
+\label{sec:enfoque-elegido-desarrollo-incremental}
+
+Cada incremento añade funcionalidad y productos sobre lo ya obtenido y da lugar a una versión del sistema que se puede revisar. En este documento se denomina incremento
+al conjunto de productos que se obtienen al cierre de cada \textit{sprint} y que son revisados. No implica una entrega a usuarios, porque el formato de la práctica no
+permite entregar versiones parciales. No se acordó de antemano un número fijo de incrementos, solo que cada \textit{sprint} duraría lo mismo, una semana, y que el alcance
+de cada incremento se fijaría al acabar el anterior. Finalmente han sido cinco, del 17 de noviembre al 21 de diciembre. Los motivos por los que se elige este enfoque son:
+
+\begin{itemize}
+    \item \textbf{Validación temprana de la base del sistema}: El primer incremento construye la arquitectura lógica, el modelo de datos, el esqueleto por capas y el caso
+de uso \textbf{Identificarse}. Así se comprueba desde el inicio que la arquitectura y el modelo de datos son correctos.
+    \item \textbf{Realimentación en puntos fijos}: Los incrementos se cierran con una \textit{review session} en una sesión de laboratorio, que se aprovecha para obtener
+\textit{feedback} de los profesores con el cual corregir antes de continuar. A estas sesiones no se acude con dudas en abstracto, sino con algo que mostrar, como
+\textit{mockups} o un modelo parcial.
+    \item \textbf{Coherencia en la implementación}: Los diagramas de diseño y el código Java se construyen en paralelo, lo que facilita evitar inconsistencias entre ambos..
+    \item \textbf{Detección temprana de errores}: Los errores se detectan en el incremento en que se cometen, cuando corregirlos es más barato.
+    \item \textbf{Criterios de aceptación claros}: Cada secuencia principal, alternativa y excepción de los casos de uso se convierte en un caso de prueba, de modo que
+cada incremento tiene criterios objetivos para darse por terminado.
+\end{itemize}
+
+Durante el desarrollo se comprobó que este enfoque también tiene inconvenientes. Obliga a tomar pronto las decisiones de arquitectura, lo que hizo que las primeras
+semanas exigieran más carga de trabajo que las ultimas. Además, cada integración y cada revisión consumen horas del equipo.
+
+Cada incremento se divide en cuatro etapas. Primero se diseñan sus funcionalidades y productos (\textit{mockups}, modelos y diagramas) y, en paralelo, se implementan y se
+prueban. Después, el gestor actualiza la planificación para recoger el trabajo realizado y se detalla la nueva versión de la red de actividades incluyendo lo ultimo realizado.
+Por último, el equipo revisa lo revisa en la \textit{review session}, cuando se celebra, y se reparten las tareas del siguiente incremento.
+
+Aunque se han realizado cinco incrementos, se han celebrado tres \textit{review sessions}, las de los tres primeros \textit{sprints}. En las últimas semanas del
+cuatrimestre la disponibilidad del equipo se redujo por los exámenes y los trabajos de otras asignaturas, y la ceremonia de revisión dejó de celebrarse, de modo que los
+dos últimos incrementos no se revisaron formalmente. Se continuó con las pruebas y la comunicación entre los miembros del equipo fue más ágil, sin una sesión formal al
+cierre del \textit{sprint}.
+
+Los riesgos principales del proyecto podrían abordarse con una gestión de riesgos formal. Sin embargo, por el reducido tamaño y la corta duración del proyecto, y siguiendo
+las indicaciones de los profesores, no se realizó. En su lugar se llevó un registro de incidencias a lo largo del desarrollo y se siguieron buenas practicas como contrastar
+los \textit{mockups} con los escenarios de los casos de uso (evitamos una interfaz incoherente y poco usable antes de implementarla) o llevar las dudas a las sesiones de
+laboratorio apoyadas en \textit{mockups} o un modelo parcial, en lugar de plantearlas en abstracto.
+
+\subsection{Organización del trabajo con \textit{scrum}}
+\label{sec:organizacion-del-trabajo-con-scrum}
+
+El desarrollo incremental define el marco de trabajo y \textit{scrum} proporciona la forma de organizar el trabajo dentro de cada incremento. Los objetivos se fijan al
+principio del \textit{sprint}, durante él se desarrolla el incremento y al finalizar se revisa. Se eligió \textit{scrum} porque encaja con un equipo pequeño y el rol de
+gestor del proyecto puede asumir las funciones propias del \textit{scrum master}. El \gls{wbs}, \gls{pbs} y \gls{pfd} nos proporcionan la lista de trabajo pendiente.
+
+El proyecto comenzó el 17 de noviembre y se organizó en cinco \textit{sprints} de una semana, el último de los cuales termina el 21 de diciembre, un día antes de la fecha
+límite de entrega:
+
+\begin{itemize}
+    \item \textbf{\textit{Sprint} 1} \textit{Mockups} de la interfaz y reescritura de los casos de uso en diseño, arquitectura lógica, modelo de datos con su esquema y
+datos de prueba, esqueleto de la aplicación por capas y primer incremento funcional, que implementa el caso de uso Identificarse.
+    \item \textbf{\textit{Sprint} 2} Estilos de descomposición, de usos y de componentes y conectores, diagrama de despliegue, secuencias de los casos de uso Consultar
+pistas en mantenimiento y Registrar recepción de pista reparada, diseño de las clases de las cuatro capas e implementación de esos dos casos de uso.
+    \item \textbf{\textit{Sprint} 3} Estilo de generalización y consolidación del modelo \textit{Design}, implementación de Registrar fin de uso de pista y Añadir
+incidencias, e integración de las capas y la base de datos.
+    \item \textbf{\textit{Sprint} 4} Pruebas automatizadas derivadas de los escenarios, corrección de defectos y redacción del documento de proyecto.
+    \item \textbf{\textit{Sprint} 5} Ajustes finales, cierre del proyecto (reunión de terminación, lecciones aprendidas e informe de fin de proyecto), página web y
+material de presentación.
+\end{itemize}
+
+El primer incremento establece la base del sistema. En los siguientes se añaden los demás casos de uso hasta cubrir y se completan la documentación y los modelos. Otro
+método ágil en el que se podría pensar es Atern/\gls{dsdm}. Se basa en centrarse en la necesidad del negocio, entregar a tiempo, colaborar, no ceder en calidad,
+desarrollar de forma iterativa, construir de forma incremental y comunicar de forma continua. Su filosofía encaja bien con el enfoque incremental, sin embargo, define más
+roles y prácticas de las que un equipo de cuatro personas puede sostener en un plazo corto.
+
+\section{Plan de actividades}
+\label{sec:plan-de-actividades}
+
+\subsection{Planificación basada en productos}
+\label{sec:planificacion-basada-en-productos}
+
+Dado que el proyecto está dirigido por producto, la planificación sigue el enfoque basado en productos de PRINCE2: primero se identifican los productos que hay que obtener
+y las dependencias entre ellos, y solo después se derivan las actividades. Los instrumentos utilizados son el \gls{pbs}, el \gls{pfd} y el \gls{wbs}.
+
+\subsubsection{Product Breakdown Structure}
+\label{sec:pbs}
+
+El \gls{pbs} descompone el subproyecto en sus productos. La Figura~\ref{fig:pbs-alto} muestra el nivel alto y las Figuras~\ref{fig:pbs-detallado} el nivel detallado. Los
+cinco productos de primer nivel son:
+
+\begin{itemize}
+    \item \textbf{Documentación de proyecto (\texttt{doc/})}: Especificación de requisitos de partida, documento de proyecto en PDF con la justificación del entorno
+tecnológico y las decisiones de arquitectura, de modelo de datos y transversales, \textit{mockups} y casos de uso reescritos en diseño.
+    \item \textbf{Modelos (\texttt{models/})}: Modelo de análisis, que ya viene dado, y modelo \textit{Design} elaborado con Astah Professional, que contiene las vistas
+de arquitectura, el diseño detallado de las clases y la realización en diseño de dos casos de uso.
+    \item \textbf{Aplicación (\texttt{app/})}: Código organizado por capas, base de datos (\textit{script} de creación y datos de prueba) y pruebas automatizadas con su
+informe de resultados.
+    \item \textbf{Presentación}: Página web y material de presentación y defensa.
+    \item \textbf{Gestión del proyecto}: Planificación (\gls{pbs}, \gls{pfd}, PFS, \gls{wbs}, redes de actividades y diagramas de Gantt), memoria, organización (plantillas
+del equipo y de actas, reglas del repositorio y de las ramas) y seguimiento (registro de incidencias, \textit{review sessions} e informe de cierre).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/pbsAlto}
+\caption{\gls{pbs} de alto nivel.}
+\label{fig:pbs-alto}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/pbs}
+\caption{\gls{pbs} detallado.}
+\label{fig:pbs-detallado}
+\end{figure}
+
+\subsubsection{Product Flow Diagram}
+\label{sec:pfd}
+
+El \gls{pfd} (Figura~\ref{fig:pfd}) muestra el orden en que se obtienen los productos: qué producto es insumo de cuál. Los productos en gris (la especificación de requisitos y el modelo del dominio con su realización en análisis) vienen dados y son el punto de partida. Algunas dependencias que condicionan el plan son:
+
+\begin{itemize}
+    \item El entorno tecnológico justificado depende de los requisitos y del modelo del dominio, y a su vez condiciona los \textit{mockups}, la arquitectura lógica, los componentes y conectores, el despliegue y el modelo de datos.
+    \item Los casos de uso reescritos en diseño necesitan los \textit{mockups}, y de ellos dependen la descomposición, las secuencias y los casos de prueba.
+    \item La arquitectura lógica precede a la descomposición, al estilo de usos, a los componentes y conectores y al despliegue.
+    \item El modelo de datos precede al \textit{script} de creación de la base de datos, que a su vez precede a los datos de prueba y a las clases de la capa de infraestructura.
+    \item El diseño detallado de clases se construye después de los estilos de usos y de las secuencias, y la generalización se obtiene a partir de él.
+    \item Las pruebas automatizadas necesitan el código por capas, los casos de prueba y los datos de prueba.
+    \item El repositorio entregado reúne el modelo \textit{Design}, el documento de proyecto y la aplicación, y el material de presentación se apoya en el documento y en la aplicación.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/pfd}
+\caption{\gls{pfd}.}
+\label{fig:pfd}
+\end{figure}
+
+\subsection{Work Breakdown Structure}
+\label{sec:wbs}
+
+La \gls{wbs} (Figura~\ref{fig:wbs}) descompone el trabajo necesario para obtener los productos. Se organiza en seis áreas. Cada paquete de trabajo se asocia con al menos
+un producto del \gls{pfd}, y los paquetes de gestión producen los productos de planificación, organización y seguimiento.
+
+\begin{figure}[H]
+\centering
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/wbs}
+\caption{\gls{wbs}.}
+\label{fig:wbs}
+\end{figure}
+
+\subsection{Red de actividades}
+\label{sec:red-de-actividades}
+
+Cada actividad es una unidad de trabajo con una duración en horas, unos participantes y unas actividades predecesoras. Se utiliza el formato de actividades en nodos. Los
+hitos  marcan la finalización de productos o conjuntos de productos y cada versión de la red termina en una \textit{review session}. La red se actualiza al cierre de cada
+incremento. Las Figura~\ref{fig:rda} muestra la red completa.
+
+\begin{sidewaysfigure}
+\centering
+\includesvg[width=\textheight, inkscapelatex=false]{PDSC/rda.drawio.svg}
+\caption{Red de actividades completa.}
+\label{fig:rda}
+\end{sidewaysfigure}
+
+\subsection{Calendario del proyecto}
+\label{sec:calendario}
+
+El calendario se obtiene al situar las actividades de la red en el tiempo, teniendo en cuenta la disponibilidad del equipo, el ritmo de los \textit{sprints} y las
+revisiones semanales. Se utiliza una jornada de 8 horas, con una carga igual a las horas de la actividad dividido entre ocho. La Figura~\ref{fig:gantt} muestra el diagrama
+de Gantt completo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{PDSC/pdsc.png}
+\caption{Diagrama de Gantt}
+\label{fig:gantt}
+\end{figure}
+
+\section{Asignación de recursos}
+\label{sec:asignacion-de-recursos}
+
+Los recursos se clasifican en las siguientes categorias, y el coste de cada una se calcula con el criterio que se indica:
+
+\begin{itemize}
+    \item \textbf{Mano de obra}: El equipo de desarrollo está compuesto por tres desarrolladores y un gestor de proyecto. Su coste es el producto de las horas de cada
+miembro por su tarifa horaria.
+    \item \textbf{Equipamiento}: Ordenadores de desarrollo y el servidor donde se ejecuta la aplicación, la herramienta de modelado Astah Professional, la herramienta de
+\textit{mockups} Figma y la herramienta de planificación ganttproject. Se imputa la amortización de los ordenadores durante la duración del proyecto y el coste de las
+licencias que no son gratuitas.
+    \item \textbf{Materiales}: El documento proporcionado por el equipo contratado previamente, formado por requisitos funcionales y no funcionales, restricciones, casos
+de uso especificados y modelo del dominio. Además, las bibliotecas de Java necesarias, entre ellas el controlador \gls{jdbc} de la base de datos. Son aportados por el
+cliente o de software libre, por lo que no tienen coste.
+    \item \textbf{Espacio}: Las aulas empleadas para las horas de clase y los lugares de reunión, como la sala Hedy Lamarr. Se imputa un coste por hora de uso.
+    \item \textbf{Servicios}: El GitLab de la Escuela, que aloja el repositorio, y la herramienta de gestión de las incidencias del repositorio. Aunque los aloja
+infraestructura de la Escuela, para hacer el cálculo más realista se imputa su coste como si estuvieran alojados en Azure, en una máquina virtual con su disco asociado. El
+sistema externo de pagos, el envío de correos y las empresas de mantenimiento asociadas intervienen en casos de uso fuera del alcance y no se imputan.
+    \item \textbf{Tiempo}: Se registran las horas que cada miembro del equipo dedica al proyecto. El tiempo no genera un coste propio, sino que se valora a través de la
+mano de obra.
+    \item \textbf{Dinero}: El coste total del proyecto es la suma de los costes de todas las categorías. No se elabora un presupuesto detallado al comienzo, pues en un
+proyecto de estas dimensiones carece de sentido, se hacen las cuentas al acabar.
+\end{itemize}
+
+Los sueldos de la Tabla~ref{tab:mano-de-obra} se han fijado buscando ofertas de empleo en consultoras como Capgemini o NTT en España, donde el salario anual de un
+desarrollador ronda los 35\,000~\texteuro{} y el de un gestor de proyecto los 50\,000~\texteuro{}. Se ha pasado a salario por hora dividiendo entre 2\,240 horas
+($14\times4\times40$). Se trata del salario bruto, sin cotizaciones de empresa ni costes indirectos.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Empleado} & \textbf{Rol} & \textbf{Salario/hora (\texteuro)} & \textbf{Horas} & \textbf{Total (\texteuro)} \\
+\midrule
+Julio & Gestor de proyecto & 22,321 & 67,55 & 1\,507,81 \\
+Gabriela & Desarrollador \textit{full stack} & 15,625 & 48,50 & 757,81 \\
+Juan & Desarrollador \textit{full stack} & 15,625 & 68,75 & 1\,074,22 \\
+Victor & Desarrollador \textit{full stack} & 15,625 & 62,25 & 972,66 \\
+\midrule
+\textbf{Total} & & & \textbf{247,05} & \textbf{4\,312,50} \\
+\bottomrule
+\end{tabular}
+\caption{Recursos de mano de obra.}
+\label{tab:mano-de-obra}
+\end{table}
+
+La Tabla~\ref{tab:otros-costes} recoge el coste del equipamiento, los materiales, el espacio y los servicios, con el criterio de cálculo aplicado a cada uno.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{R{0.7} R{0.9} R{1.4} r}
+\toprule
+\textbf{Categoría} & \textbf{Recurso} & \textbf{Criterio de cálculo} & \textbf{Coste (\texteuro)} \\
+\midrule
+Equipamiento & Estaciones de trabajo (4) & 4 $\times$ 2\,500~\texteuro{}, con amortización lineal en 4 años (208 semanas), durante 5 semanas & 240,38 \\
+Equipamiento & Astah Professional & 11,99~\$ al mes por usuario, 4 usuarios, 2 meses, a 0,93~\texteuro{}/\$ & 89,21 \\
+Equipamiento & Figma Professional & 20~\texteuro{} al mes por usuario, 4 usuarios, 2 meses & 160,00 \\
+Equipamiento & ganttproject & Software libre & 0,00 \\
+Materiales & Documento del cliente y bibliotecas Java & Aportado por el cliente y software libre & 0,00 \\
+Espacio & Oficina en Boecillo & 30~m$^2$ a 6,57~\texteuro{}/m$^2$ al mes, durante 2 meses & 394,20 \\
+Servicios & Máquina virtual de Azure (Standard\_B4ms, Linux, West Europe) & 840 h a 0,192~\$/h (161,28~\$), a 0,93~\texteuro{}/\$ & 149,99 \\
+Servicios & Disco gestionado (128 GB, SSD estándar) & 10~\texteuro{} al mes durante 35 días & 11,67 \\
+\midrule
+\textbf{Total} & & & \textbf{1\,045,45} \\
+\bottomrule
+\end{tabularx}
+\caption{Coste del resto de recursos del proyecto PyDSC2026.}
+\label{tab:otros-costes}
+\end{table}
+
+\subsection{Coste total del proyecto}
+\label{sec:coste-total}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Categoría} & \textbf{Coste (\texteuro)} \\
+\midrule
+Mano de obra & 4\,312,50 \\
+Equipamiento & 489,59 \\
+Materiales & 0,00 \\
+Espacio & 394,20 \\
+Servicios & 161,66 \\
+\midrule
+\textbf{Total} & \textbf{5\,357,95} \\
+\bottomrule
+\end{tabular}
+\caption{Coste total del proyecto por categorías de recursos.}
+\label{tab:coste-total}
+\end{table}
+
+La mano de obra supone aproximadamente el 80\,\% del coste total. El resto corresponde al equipamiento, el espacio y los servicios necesarios para desarrollar el proyecto.
+
+\subsection{Calendario de recursos}
+\label{sec:calendario-de-recursos}
+
+A continuación se muestra el calendario de trabajo de los miembros del equipo que genera el programa ganttproject.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{PDSC/tareas.png}
+\caption{Diagrama de tareas que se genera con ganttproject}
+\label{fig:tareas}
+\end{figure}
+
+Para poder organizar mejor el tiempo de trabajo de cada miembro del equipo se completo la plantilla de equipo, que incorpora una estimación de la disponibilidad de cada
+persona (Tabla~ref{tab:horas-semana}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Persona} & \textbf{Sem. 1} & \textbf{Sem. 2} & \textbf{Sem. 3} & \textbf{Sem. 4} & \textbf{Sem. 5} & \textbf{Total} \\
+\midrule
+Julio & 28,71 & 14,70 & 6,20 & 6,70 & 11,24 & 67,55 \\
+Juan & 17,25 & 20,75 & 21,00 & 7,50 & 2,25 & 68,75 \\
+Victor & 14,25 & 20,00 & 18,50 & 7,50 & 2,00 & 62,25 \\
+Gabriela & 14,75 & 14,75 & 9,50 & 7,50 & 2,00 & 48,50 \\
+\midrule
+\textbf{Total} & 74,96 & 70,20 & 55,20 & 29,20 & 17,49 & 247,05 \\
+\bottomrule
+\end{tabular}
+\caption{Horas planificadas por semana y persona.}
+\label{tab:horas-semana}
+\end{table}
+
+\section{Monitorización y control}
+\label{sec:monitorizacion-y-control}
+
+En este proyecto no existe un plan detallado de todo el trabajo desde el principio. Lo que se fija al comienzo es el alcance (el \gls{pbs}, el \gls{pfd} y el \gls{wbs}) y
+el ritmo de trabajo (\textit{sprints} de una semana). Las actividades, sus duraciones y su reparto entre los miembros del equipo se planifican al comenzar cada incremento,
+a partir de lo aprendido en el anterior. Por eso la monitorización no consiste en comparar el avance con una línea base completa, sino en registrar el avance a medida que
+se produce y compararlo con lo previsto para el incremento en curso y con el alcance total. El plazo es ajustado y el equipo es pequeño, de modo que el seguimiento tiene
+que ser ligero: cada hora dedicada a controlar el proyecto es una hora que no se dedica a hacerlo.
+
+El ciclo de control se repite en cada \textit{sprint}: se registra el trabajo realizado, se compara con lo previsto para el incremento y con el alcance total, se evalúa la
+desviación y, si procede, se aplica una acción correctora y se planifica el siguiente incremento con lo aprendido.
+
+Al ser un equipo de solo cuatro personas no existe un comité de dirección del proyecto. La responsabilidad del seguimiento recae en el gestor del proyecto. La información
+puede transmitirse de forma oral o escrita, regular o \textit{ad hoc}: cualquier miembro avisa por mensajería o de palabra de bloqueos, dudas y cambios de disponibilidad
+de forma informal. Tras cada sesión de trabajo, los desarrolladores anotan en el diario del proyecto las horas dedicadas y el trabajo realizado. Cada semana,
+aproximadamente, se celebra una \textit{review session} en la que el equipo revisa el avance y las decisiones, y el gestor redacta el acta.
+
+\subsection{Registro del avance}
+\label{sec:registro-del-avance}
+
+El avance se registra de forma continua y se consolida al cierre de cada \textit{sprint}. Recoger la información cada semana, cuando los miembros aún recuerdan bien lo
+hecho, permite además que cada uno reflexione sobre su progreso. Se ha comprobado que los cierres cercanos y con fechas objetivo visibles ayudan a contener la ley de
+Parkinson, según la cual el trabajo se expande hasta ocupar todo el tiempo disponible. En cada cierre el gestor recoge:
+
+\begin{enumerate}
+    \item Las horas dedicadas por cada miembro a cada actividad.
+    \item Las actividades del incremento que se han terminado y las que no.
+    \item El estado de cada producto del \gls{pbs}.
+    \item Los problemas, bloqueos e incidencias nuevos, que se añaden al registro de incidencias.
+    \item El número de escenarios de los \gls{cu} que ya tienen un caso de prueba superado.
+\end{enumerate}
+
+Las horas se anotan en el diario del proyecto. Como el proyecto produce productos concretos, el nivel de completitud de cada actividad es más fácil de estimar que en tareas
+intangibles. Se aplica la técnica 0/100: una actividad vale 0 mientras no esté terminado y cien por cien cuando lo está. Las únicas excepciones son las actividades continuas
+de seguimiento (actas y registro de incidencias), que se valoran de forma proporcional al tiempo transcurrido.
+
+El trabajo que no se termina en un \textit{sprint} pasa al siguiente y se tiene en cuenta al planificarlo. El análisis del valor ganado no se aplica porque exige un presupuesto
+y un calendario base completos desde el inicio. El diagrama de Gantt y la red de actividades se actualizan al cierre de cada incremento para recoger el trabajo realizado y
+detallar el siguiente.
+
+
+Los elementos de primer nivel son las seis áreas de la \gls{wbs} (Tabla~\ref{tab:wbs}) y los de segundo nivel, sus paquetes de trabajo (códigos de dos cifras), de modo que coinciden con los del plan de actividades. Cada persona valora los productos que elabora (segundo nivel) y el gestor consolida los niveles superiores. La valoración de un elemento de primer nivel no puede ser mejor que la de su peor elemento de segundo nivel si este está en la ruta crítica.
+
+\subsection{Prioridades de la monitorización}
+\label{sec:prioridades-de-la-monitorizacion}
+
+El control no se reparte por igual entre todas las actividades. Se vigilan con prioridad:
+
+\begin{itemize}
+    \item Los productos de los que dependen otros según el \gls{pfd}, donde un retraso se propaga a las actividades posteriores.
+    \item Las actividades en las que se han registrado incidencias o bloqueos.
+    \item Las actividades pendientes más próximas al cierre del \textit{sprint} y a la fecha límite de entrega.
+    \item Las actividades que usan recursos críticos: el archivo único del modelo de Astah Professional no se puede fusionar con Git y solo puede editarlo una persona a la vez.
+\end{itemize}
+
+\subsection{Revisiones y pruebas}
+\label{sec:revisiones}
+
+Las pruebas son un mecanismo eficaz para eliminar defectos, pero solo se pueden aplicar a código ejecutable. Las revisiones son una técnica efectiva que se puede aplicar a
+todos los productos del proyecto, incluido el código. En una revisión hay tres roles. El moderador convoca las reuniones, distribuye el material, dirige la sesión y se
+asegura de que los defectos se siguen hasta su cierre. El registrador anota los defectos encontrados y los datos de tiempo y esfuerzo. Los revisores examinan el producto,
+señalan los defectos y proponen mejoras. 
+
+La eficacia de una revisión cae de forma notable con menos de tres miembros en el equipo de revisión. Por eso los roles se asignan así: el gestor actúa como registrador (y
+también revisa), un desarrollador elegido al azar actúa como moderador, y el resto revisa. De este modo siempre hay tres participantes además del autor. 
+
+En la \textit{review session}
+El autor responde a los comentarios de los revisores, el moderador se asegura de que la discusión sea productiva y se mantenga centrada, y el registrador anota los defectos
+en el registro de la revisión. El autor realiza las modificaciones necesarias. 
+
+Los defectos se registran como \textit{issues} del repositorio de GitLab, con su responsable y su estado, y el esfuerzo dedicado a la revisión se suma a las horas del proyecto.
+
+\subsection{Registro incidencias y acciones correctoras}
+\label{sec:registro-incidencias-y-acciones-correctoras}
+
+Cuando el seguimiento detecta que el proyecto se desvía de lo previsto, se elige entre las acciones siguientes:
+
+\begin{itemize}
+    \item Incrementar las horas dedicadas por cada miembro. Es la primera opción y su coste se refleja en el seguimiento de costes.
+    \item Reasignar al personal a las actividades atrasadas.
+    \item Subdividir una tarea en una parte que puede empezar de inmediato y otra que sigue sujeta a las mismas restricciones que antes. Puede comprometer la calidad.
+    \item Reducir el alcance sin afectar a las exigencias de la entrega.
+\end{itemize}
+
+
+Durante el desarrollo del proyecto se han registrado las siguientes incidencias:
+
+\begin{enumerate}
+    \item \textbf{Avance inferior al previsto en el primer sprint.} El equipo completó menos trabajo del que había estimado que podría abordar. Como acción correctora, las
+tareas pendientes se trasladaron al sprint siguiente y se ajustó la estimación de la carga de trabajo asumible.
+    \item \textbf{Indisposición de un miembro del equipo.} Juan estuvo enfermo, lo que redujo temporalmente la capacidad del equipo. Como acción correctora, sus tareas más
+urgentes se reasignaron al resto de miembros.
+\end{enumerate}
+
+\section{Cierre del proyecto}
+\label{sec:cierre-del-proyecto}
+
+El cierre comprueba que se ha entregado lo comprometido, hace balance del proyecto y conserva lo aprendido.
+
+Comienza con la verificación de los entregables, en la que se comprueba que el repositorio respeta la estructura \texttt{doc/}, \texttt{models/} y \texttt{app/}, que la
+aplicación se comporta según lo previsto en los escenarios de los casos de uso y que el código es coherente con el modelo \textit{Design}. Después se celebra la reunión de
+terminación, en la que el equipo analiza qué ha funcionado y qué no, y recoge las lecciones aprendidas. Por último, el gestor redacta el informe de fin de proyecto a
+partir del diario de horas, el registro de incidencias y el registro de revisiones.
+
+\subsection{Lecciones aprendidas}
+\label{sec:lecciones-aprendidas}
+
+\textbf{Qué ha funcionado}:
+\begin{itemize}
+    \item Construir en el primer incremento la base del sistema permitió validar pronto la arquitectura y el modelo de datos.
+    \item Desarrollar en paralelo los diagramas y el código facilitó mantener la coherencia entre ambos.
+    \item Contrastar los \textit{mockups} con los escenarios ayudó a detectar problemas de la interfaz antes de implementarla.
+\end{itemize}
+
+\textbf{Qué se puede mejorar}:
+\begin{itemize}
+    \item La estimación inicial fue optimista. En otro proyecto convendría planificar el primer \textit{sprint} con más margen.
+    \item La carga de trabajo se concentró en las primeras semanas. Conviene tenerlo en cuenta al repartir las tareas.
+    \item Las revisiones se abandonaron al coincidir con los exámenes. Se podrían haber sustituido por una revisión breve y en línea.
+\end{itemize}
+
+\clearpage
+\printnoidxglossary[type=\acronymtype,title={Acrónimos}]
+
+\end{document}

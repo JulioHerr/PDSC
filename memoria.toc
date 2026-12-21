@@ -1,0 +1,25 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Introducción}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Naturaleza del proyecto}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Partes interesadas}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Caso de negocio}{5}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Selección del enfoque del proyecto}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Enfoque elegido: desarrollo incremental}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Organización del trabajo con \textit {scrum}}{7}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Plan de actividades}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Planificación basada en productos}{8}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Product Breakdown Structure}{8}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Product Flow Diagram}{8}{subsubsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.2}Work Breakdown Structure}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Red de actividades}{9}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Calendario del proyecto}{9}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Asignación de recursos}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Coste total del proyecto}{13}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Calendario de recursos}{13}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Monitorización y control}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Registro del avance}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Prioridades de la monitorización}{16}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Revisiones y pruebas}{16}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Registro incidencias y acciones correctoras}{16}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Cierre del proyecto}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Lecciones aprendidas}{17}{subsection.6.1}%
