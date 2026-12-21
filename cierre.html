@@ -3,21 +3,219 @@ layout: tres-columnas
 title: Cierre de proyecto
 ---
 
+<style>
+  .tabla-scroll { overflow-x: auto; margin-bottom: 1rem; }
+  .tabla-costes { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .tabla-costes caption {
+    caption-side: bottom; text-align: left; font-size: 0.75rem;
+    font-style: italic; padding-top: 0.3rem;
+  }
+  .tabla-costes th, .tabla-costes td {
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid rgba(43, 43, 43, 0.35);
+  }
+  .tabla-costes thead th { background: #b9573f; color: #fff; }
+  .tabla-costes td.num, .tabla-costes th.num { text-align: right; white-space: nowrap; }
+  .tabla-costes tfoot td { font-weight: bold; background: #fff7ec; }
+
+  .columnas-lecciones { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .leccion {
+    flex: 1 1 14rem;
+    background: #fff7ec;
+    border: 3px solid #2b2b2b;
+    border-radius: 10px;
+    padding: 0.2rem 0.9rem 0.6rem;
+    text-align: left;
+  }
+  .leccion h3 { margin: 0.5rem 0 0.2rem; font-size: 1rem; }
+</style>
+
 <h1>Cierre de proyecto</h1>
 
-<h2>Resumen y resultados</h2>
-<p>...</p>
+<h2>Resumen</h2>
+<p>
+  PyDSC2026 fue un proyecto subcontratado por PistaLibre: el diseño de la arquitectura
+  de su sistema de información y la implementación parcial de cuatro casos de uso
+  (<em>Identificarse</em>, <em>Consultar pistas en mantenimiento</em>,
+  <em>Registrar fin de uso de pista</em> con <em>Añadir incidencias</em>, y
+  <em>Registrar recepción de pista reparada</em>). Se abordó con desarrollo incremental
+  y <em>scrum</em> en cinco <em>sprints</em> de una semana, del 17 de noviembre al
+  21 de diciembre, un día antes de la fecha límite de entrega.
+</p>
+<p>
+  El cierre comprueba que se ha entregado lo comprometido, hace balance y conserva lo
+  aprendido. Esta página sigue ese orden y recoge el coste final del proyecto.
+</p>
 
-<h2>Objetivos cumplidos</h2>
+<h2>Verificación de los entregables</h2>
+<p>Antes de la entrega se comprobó que:</p>
 <ul>
-  <li>Objetivo 1</li>
-  <li>Objetivo 2</li>
+  <li>El repositorio respeta la estructura <code>doc/</code>, <code>models/</code> y <code>app/</code>.</li>
+  <li>La aplicación se comporta según lo previsto en los escenarios de los casos de uso (secuencias principales, alternativas y excepciones).</li>
+  <li>El código es coherente con el modelo <em>Design</em> de Astah. En la reunión del 19/12 cada miembro contrastó una parte: uses style y descomposición con el código, script de BD con el modelo de datos, y secuencias con los controladores.</li>
 </ul>
+
+<h2>Balance del proyecto</h2>
+<p>
+  Los <em>sprints</em> se cerraron con una <em>review session</em> en el laboratorio,
+  pero solo se celebraron tres (los de los tres primeros), porque en las últimas semanas
+  los exámenes redujeron la disponibilidad del equipo. Los dos últimos incrementos se
+  revisaron de forma informal. El criterio de éxito era entregar en plazo, con una
+  arquitectura coherente con el diseño de los casos de uso y un código que respondiera
+  bien ante situaciones válidas e inválidas.
+</p>
+<p>
+  Las incidencias registradas durante el desarrollo fueron dos:
+</p>
+<ul>
+  <li><strong>Avance inferior al previsto en el primer <em>sprint</em>.</strong> Las tareas pendientes pasaron al siguiente <em>sprint</em> y se ajustó la carga asumible.</li>
+  <li><strong>Indisposición de un miembro del equipo.</strong> Sus tareas más urgentes se reasignaron al resto.</li>
+</ul>
+
+<h2>Costes finales</h2>
+<p>
+  No se elaboró un presupuesto detallado al comienzo, porque en un proyecto de estas
+  dimensiones carece de sentido: las cuentas se hacen al acabar. El coste total es la
+  suma de las categorías de recursos, empezando por la mano de obra.
+</p>
+
+<h3>Mano de obra</h3>
+<p>
+  Los salarios se fijaron a partir de ofertas de consultoras en España: unos
+  35.000&nbsp;€ anuales para un desarrollador y 50.000&nbsp;€ para un gestor de proyecto.
+  Se pasó a salario por hora dividiendo entre 2.240 horas (14×4×40). Es salario bruto,
+  sin cotizaciones de empresa ni costes indirectos.
+</p>
+<div class="tabla-scroll">
+  <table class="tabla-costes">
+    <caption>Recursos de mano de obra.</caption>
+    <thead>
+      <tr>
+        <th>Empleado</th><th>Rol</th>
+        <th class="num">Salario/hora (€)</th><th class="num">Horas</th><th class="num">Total (€)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Julio</td><td>Gestor de proyecto</td><td class="num">22,321</td><td class="num">67,55</td><td class="num">1.507,81</td></tr>
+      <tr><td>Gabriela</td><td>Desarrollador <em>full stack</em></td><td class="num">15,625</td><td class="num">48,50</td><td class="num">757,81</td></tr>
+      <tr><td>Juan</td><td>Desarrollador <em>full stack</em></td><td class="num">15,625</td><td class="num">68,75</td><td class="num">1.074,22</td></tr>
+      <tr><td>Victor</td><td>Desarrollador <em>full stack</em></td><td class="num">15,625</td><td class="num">62,25</td><td class="num">972,66</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">Total</td><td class="num">247,05</td><td class="num">4.312,50</td></tr>
+    </tfoot>
+  </table>
+</div>
+
+<p>
+  La carga de trabajo se concentró en las primeras semanas, como muestra el reparto
+  semanal de las 247,05 horas:
+</p>
+<div class="tabla-scroll">
+  <table class="tabla-costes">
+    <caption>Horas planificadas por semana y persona.</caption>
+    <thead>
+      <tr>
+        <th>Persona</th>
+        <th class="num">Sem. 1</th><th class="num">Sem. 2</th><th class="num">Sem. 3</th>
+        <th class="num">Sem. 4</th><th class="num">Sem. 5</th><th class="num">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Julio</td><td class="num">28,71</td><td class="num">14,70</td><td class="num">6,20</td><td class="num">6,70</td><td class="num">11,24</td><td class="num">67,55</td></tr>
+      <tr><td>Juan</td><td class="num">17,25</td><td class="num">20,75</td><td class="num">21,00</td><td class="num">7,50</td><td class="num">2,25</td><td class="num">68,75</td></tr>
+      <tr><td>Victor</td><td class="num">14,25</td><td class="num">20,00</td><td class="num">18,50</td><td class="num">7,50</td><td class="num">2,00</td><td class="num">62,25</td></tr>
+      <tr><td>Gabriela</td><td class="num">14,75</td><td class="num">14,75</td><td class="num">9,50</td><td class="num">7,50</td><td class="num">2,00</td><td class="num">48,50</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Total</td><td class="num">74,96</td><td class="num">70,20</td><td class="num">55,20</td><td class="num">29,20</td><td class="num">17,49</td><td class="num">247,05</td></tr>
+    </tfoot>
+  </table>
+</div>
+
+<h3>Equipamiento, materiales, espacio y servicios</h3>
+<p>
+  El resto de recursos se valoró con el criterio que indica cada fila. Aunque el GitLab
+  y el servidor los aloja la Escuela, se imputó su coste como si estuvieran en Azure
+  para que el cálculo fuera más realista.
+</p>
+<div class="tabla-scroll">
+  <table class="tabla-costes">
+    <caption>Coste del resto de recursos del proyecto PyDSC2026.</caption>
+    <thead>
+      <tr><th>Categoría</th><th>Recurso</th><th>Criterio de cálculo</th><th class="num">Coste (€)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Equipamiento</td><td>Estaciones de trabajo (4)</td><td>4 × 2.500 €, amortización lineal en 4 años (208 semanas), durante 5 semanas</td><td class="num">240,38</td></tr>
+      <tr><td>Equipamiento</td><td>Astah Professional</td><td>11,99 $ al mes por usuario, 4 usuarios, 2 meses, a 0,93 €/$</td><td class="num">89,21</td></tr>
+      <tr><td>Equipamiento</td><td>Figma Professional</td><td>20 € al mes por usuario, 4 usuarios, 2 meses</td><td class="num">160,00</td></tr>
+      <tr><td>Equipamiento</td><td>ganttproject</td><td>Software libre</td><td class="num">0,00</td></tr>
+      <tr><td>Materiales</td><td>Documento del cliente y bibliotecas Java</td><td>Aportado por el cliente y software libre</td><td class="num">0,00</td></tr>
+      <tr><td>Espacio</td><td>Oficina en Boecillo</td><td>30 m² a 6,57 €/m² al mes, durante 2 meses</td><td class="num">394,20</td></tr>
+      <tr><td>Servicios</td><td>Máquina virtual de Azure (Standard_B4ms, Linux, West Europe)</td><td>840 h a 0,192 $/h (161,28 $), a 0,93 €/$</td><td class="num">149,99</td></tr>
+      <tr><td>Servicios</td><td>Disco gestionado (128 GB, SSD estándar)</td><td>10 € al mes durante 35 días</td><td class="num">11,67</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">Total</td><td class="num">1.045,45</td></tr>
+    </tfoot>
+  </table>
+</div>
+
+<h3>Coste total</h3>
+<div class="tabla-scroll">
+  <table class="tabla-costes">
+    <caption>Coste total del proyecto por categorías de recursos.</caption>
+    <thead>
+      <tr><th>Categoría</th><th class="num">Coste (€)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Mano de obra</td><td class="num">4.312,50</td></tr>
+      <tr><td>Equipamiento</td><td class="num">489,59</td></tr>
+      <tr><td>Materiales</td><td class="num">0,00</td></tr>
+      <tr><td>Espacio</td><td class="num">394,20</td></tr>
+      <tr><td>Servicios</td><td class="num">161,66</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Total</td><td class="num">5.357,95</td></tr>
+    </tfoot>
+  </table>
+</div>
+<p>
+  La mano de obra supone aproximadamente el 80&nbsp;% del coste total. El resto
+  corresponde al equipamiento, el espacio y los servicios necesarios para desarrollar
+  el proyecto.
+</p>
 
 <h2>Lecciones aprendidas</h2>
-<ul>
-  <li>Lección 1</li>
-  <li>Lección 2</li>
-</ul>
+<p>
+  En la reunión de terminación cada miembro escribió un párrafo sobre lo que aprendió,
+  y los cuatro puntos de vista juntos sirven para planificar mejor futuros proyectos.
+  En conjunto:
+</p>
+<div class="columnas-lecciones">
+  <div class="leccion">
+    <h3>Qué ha funcionado</h3>
+    <ul>
+      <li>Construir la base del sistema en el primer incremento permitió validar pronto la arquitectura y el modelo de datos.</li>
+      <li>Desarrollar en paralelo los diagramas y el código facilitó mantener la coherencia entre ambos.</li>
+      <li>Contrastar los <em>mockups</em> con los escenarios ayudó a detectar problemas de la interfaz antes de implementarla.</li>
+    </ul>
+  </div>
+  <div class="leccion">
+    <h3>Qué se puede mejorar</h3>
+    <ul>
+      <li>La estimación inicial fue optimista: en otro proyecto convendría planificar el primer <em>sprint</em> con más margen.</li>
+      <li>La carga se concentró en las primeras semanas, algo a tener en cuenta al repartir las tareas.</li>
+      <li>Las revisiones se abandonaron al coincidir con los exámenes. Se podrían haber sustituido por una revisión breve y en línea.</li>
+    </ul>
+  </div>
+</div>
+
+<p>
+  El informe completo, con la planificación, los diagramas y el seguimiento, está en la
+  <a href="{{ '/memoria.pdf' | relative_url }}">memoria del proyecto (PDF)</a>.
+</p>
 
 <a href="{{ '/' | relative_url }}" class="btn">Volver</a>
