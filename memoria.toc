@@ -11,15 +11,16 @@
 \contentsline {subsubsection}{\numberline {3.1.1}Product Breakdown Structure}{8}{subsubsection.3.1.1}%
 \contentsline {subsubsection}{\numberline {3.1.2}Product Flow Diagram}{8}{subsubsection.3.1.2}%
 \contentsline {subsection}{\numberline {3.2}Work Breakdown Structure}{9}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Red de actividades}{9}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Calendario del proyecto}{9}{subsection.3.4}%
-\contentsline {section}{\numberline {4}Asignación de recursos}{11}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Coste total del proyecto}{13}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Calendario de recursos}{13}{subsection.4.2}%
-\contentsline {section}{\numberline {5}Monitorización y control}{15}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Registro del avance}{15}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Prioridades de la monitorización}{16}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Revisiones y pruebas}{16}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Registro incidencias y acciones correctoras}{16}{subsection.5.4}%
-\contentsline {section}{\numberline {6}Cierre del proyecto}{17}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Lecciones aprendidas}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {3.3}Red de actividades}{10}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Calendario del proyecto}{10}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Asignación de recursos}{13}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Coste total del proyecto}{14}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Calendario de recursos}{14}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Monitorización y control}{16}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Registro del avance}{16}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Prioridades de la monitorización}{17}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Revisiones y pruebas}{17}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Registro incidencias y acciones correctoras}{17}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Cierre del proyecto}{18}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Lecciones aprendidas}{18}{subsection.6.1}%
+\contentsline {section}{Acrónimos}{19}{section*.16}%

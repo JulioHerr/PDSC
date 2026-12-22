@@ -302,14 +302,14 @@ del equipo y de actas, reglas del repositorio y de las ramas) y seguimiento (reg
 
 \begin{figure}[H]
 \centering
-\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/pbsAlto}
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{pbsAlto}
 \caption{\gls{pbs} de alto nivel.}
 \label{fig:pbs-alto}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/pbs}
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{pbs}
 \caption{\gls{pbs} detallado.}
 \label{fig:pbs-detallado}
 \end{figure}
@@ -331,7 +331,7 @@ El \gls{pfd} (Figura~\ref{fig:pfd}) muestra el orden en que se obtienen los prod
 
 \begin{figure}[H]
 \centering
-\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/pfd}
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{pfd}
 \caption{\gls{pfd}.}
 \label{fig:pfd}
 \end{figure}
@@ -344,7 +344,7 @@ un producto del \gls{pfd}, y los paquetes de gestión producen los productos de 
 
 \begin{figure}[H]
 \centering
-\includesvg[width=0.9\textwidth, inkscapelatex=false]{PDSC/wbs}
+\includesvg[width=0.9\textwidth, inkscapelatex=false]{wbs}
 \caption{\gls{wbs}.}
 \label{fig:wbs}
 \end{figure}
@@ -358,7 +358,7 @@ incremento. Las Figura~\ref{fig:rda} muestra la red completa.
 
 \begin{sidewaysfigure}
 \centering
-\includesvg[width=\textheight, inkscapelatex=false]{PDSC/rda.drawio.svg}
+\includesvg[width=\textheight, inkscapelatex=false]{rda.drawio.svg}
 \caption{Red de actividades completa.}
 \label{fig:rda}
 \end{sidewaysfigure}
@@ -372,7 +372,7 @@ de Gantt completo.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{PDSC/pdsc.png}
+\includegraphics[width=\textwidth]{pdsc.png}
 \caption{Diagrama de Gantt}
 \label{fig:gantt}
 \end{figure}
@@ -401,7 +401,7 @@ mano de obra.
 proyecto de estas dimensiones carece de sentido, se hacen las cuentas al acabar.
 \end{itemize}
 
-Los sueldos de la Tabla~ref{tab:mano-de-obra} se han fijado buscando ofertas de empleo en consultoras como Capgemini o NTT en España, donde el salario anual de un
+Los sueldos de la Tabla~\ref{tab:mano-de-obra} se han fijado buscando ofertas de empleo en consultoras como Capgemini o NTT en España, donde el salario anual de un
 desarrollador ronda los 35\,000~\texteuro{} y el de un gestor de proyecto los 50\,000~\texteuro{}. Se ha pasado a salario por hora dividiendo entre 2\,240 horas
 ($14\times4\times40$). Se trata del salario bruto, sin cotizaciones de empresa ni costes indirectos.
 
@@ -480,13 +480,13 @@ A continuación se muestra el calendario de trabajo de los miembros del equipo q
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{PDSC/tareas.png}
+\includegraphics[width=\textwidth]{tareas.png}
 \caption{Diagrama de tareas que se genera con ganttproject}
 \label{fig:tareas}
 \end{figure}
 
 Para poder organizar mejor el tiempo de trabajo de cada miembro del equipo se completo la plantilla de equipo, que incorpora una estimación de la disponibilidad de cada
-persona (Tabla~ref{tab:horas-semana}).
+persona (Tabla~\ref{tab:horas-semana}).
 
 \begin{table}[H]
 \centering
@@ -548,7 +548,7 @@ y un calendario base completos desde el inicio. El diagrama de Gantt y la red de
 detallar el siguiente.
 
 
-Los elementos de primer nivel son las seis áreas de la \gls{wbs} (Tabla~\ref{tab:wbs}) y los de segundo nivel, sus paquetes de trabajo (códigos de dos cifras), de modo que coinciden con los del plan de actividades. Cada persona valora los productos que elabora (segundo nivel) y el gestor consolida los niveles superiores. La valoración de un elemento de primer nivel no puede ser mejor que la de su peor elemento de segundo nivel si este está en la ruta crítica.
+Los elementos de primer nivel son las seis áreas de la \gls{wbs} y los de segundo nivel, sus paquetes de trabajo (códigos de dos cifras), de modo que coinciden con los del plan de actividades. Cada persona valora los productos que elabora (segundo nivel) y el gestor consolida los niveles superiores. La valoración de un elemento de primer nivel no puede ser mejor que la de su peor elemento de segundo nivel si este está en la ruta crítica.
 
 \subsection{Prioridades de la monitorización}
 \label{sec:prioridades-de-la-monitorizacion}
